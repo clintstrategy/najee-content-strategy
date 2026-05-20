@@ -1,0 +1,2876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Najee Owens &mdash; Content Strategy</title>
+<style>
+  @page {
+    size: letter;
+    margin: 0.6in 0.7in;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: #1a1a1a;
+    background: #fff;
+    font-size: 10pt;
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  /* Cover Page */
+  .cover {
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 0;
+    text-align: center;
+    padding: 80px 1in 40px;
+  }
+
+  .cover .brand-tag {
+    font-size: 9pt;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #999;
+    margin-bottom: 40px;
+  }
+
+  .cover h1 {
+    font-size: 36pt;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+
+  .cover .subtitle {
+    font-size: 14pt;
+    font-weight: 300;
+    color: #555;
+    margin-bottom: 48px;
+  }
+
+  .cover .meta {
+    font-size: 9pt;
+    color: #999;
+    line-height: 1.8;
+  }
+
+  .cover .divider {
+    width: 60px;
+    height: 3px;
+    background: #2980B9;
+    margin: 40px auto;
+  }
+
+  .cover .values-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 32px;
+    flex-wrap: nowrap;
+  }
+
+  .cover .value-chip {
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #fff;
+    white-space: nowrap;
+  }
+
+  /* Color System */
+  .knowledge { background: #2980B9; }
+  .financial { background: #27AE60; }
+  .selfreliance { background: #E74C3C; }
+  .patience { background: #8E44AD; }
+  .neversettling { background: #D4A017; }
+
+  .knowledge-text { color: #2980B9; }
+  .financial-text { color: #27AE60; }
+  .selfreliance-text { color: #E74C3C; }
+  .patience-text { color: #8E44AD; }
+  .neversettling-text { color: #D4A017; }
+
+  .knowledge-border { border-left-color: #2980B9; }
+  .financial-border { border-left-color: #27AE60; }
+  .selfreliance-border { border-left-color: #E74C3C; }
+  .patience-border { border-left-color: #8E44AD; }
+  .neversettling-border { border-left-color: #D4A017; }
+
+  .knowledge-bg { background: #EBF5FB; }
+  .financial-bg { background: #E8F8F0; }
+  .selfreliance-bg { background: #FDEDEC; }
+  .patience-bg { background: #F4ECF7; }
+  .neversettling-bg { background: #FDF8E8; }
+
+  /* Macro Header */
+  .macro-header {
+    page-break-before: always;
+    padding: 24px 0 16px;
+    border-bottom: 2px solid #1a1a1a;
+    margin-bottom: 20px;
+  }
+
+  .macro-header .core-value-tag {
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 3px;
+    color: #fff;
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+
+  .macro-header h2 {
+    font-size: 20pt;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+
+  .macro-header .macro-number {
+    font-size: 9pt;
+    color: #999;
+    margin-top: 2px;
+  }
+
+  /* Micro Header */
+  .micro-header {
+    margin-top: 24px;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .micro-header h3 {
+    font-size: 11pt;
+    font-weight: 700;
+    color: #333;
+  }
+
+  .micro-header .micro-number {
+    font-size: 8pt;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* Nano Card */
+  .nano-card {
+    border-left: 4px solid #ccc;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    border-radius: 0 6px 6px 0;
+    page-break-inside: avoid;
+  }
+
+  .nano-label {
+    font-size: 7pt;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #999;
+    margin-bottom: 4px;
+  }
+
+  .nano-question {
+    font-size: 10pt;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  .nano-opener {
+    font-size: 10pt;
+    font-style: italic;
+    color: #333;
+    padding: 8px 12px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    line-height: 1.5;
+    quotes: "\201C" "\201D";
+  }
+
+  .nano-opener::before { content: open-quote; font-size: 14pt; font-weight: 700; margin-right: 2px; vertical-align: -2px; }
+  .nano-opener::after { content: close-quote; font-size: 14pt; font-weight: 700; margin-left: 2px; vertical-align: -2px; }
+
+  .nano-direction {
+    font-size: 9pt;
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 6px;
+  }
+
+  .nano-direction strong {
+    color: #1a1a1a;
+  }
+
+  .hook-tag {
+    display: inline-block;
+    font-size: 7pt;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 3px;
+    background: #f0f0f0;
+    color: #666;
+  }
+
+  /* Table of Contents */
+  .toc {
+    page-break-after: always;
+    padding: 20px 0;
+  }
+
+  .toc h2 {
+    font-size: 16pt;
+    font-weight: 700;
+    margin-bottom: 24px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #1a1a1a;
+  }
+
+  .toc-section {
+    margin-bottom: 20px;
+  }
+
+  .toc-section h3 {
+    font-size: 9pt;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    padding: 4px 10px;
+    color: #fff;
+    display: inline-block;
+    border-radius: 3px;
+  }
+
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 4px;
+    font-size: 10pt;
+    border-bottom: 1px dotted #ddd;
+    cursor: pointer;
+    transition: background 0.15s;
+    margin: 0 -4px;
+    border-radius: 4px;
+  }
+
+  .toc-item:hover {
+    background: #f5f5f5;
+  }
+
+  .toc-item .toc-macro {
+    font-weight: 600;
+  }
+
+  .toc-item .toc-count {
+    color: #999;
+    font-size: 9pt;
+  }
+
+  /* Primary Tabs */
+  .primary-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 0;
+    border-bottom: 2px solid #ddd;
+  }
+
+  .primary-tab {
+    padding: 12px 28px;
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: 10pt;
+    font-weight: 600;
+    cursor: pointer;
+    color: #999;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+  }
+
+  .primary-tab:hover { color: #555; }
+
+  .primary-tab.tab-active {
+    color: #1a1a1a;
+    border-bottom-color: #2980B9;
+  }
+
+  .primary-section { display: none; }
+  .primary-section.visible { display: block; }
+
+  /* Navigation */
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    padding: 12px 0;
+    display: none;
+  }
+
+  .nav-bar.visible { display: block; }
+
+  .nav-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+
+  .nav-row::-webkit-scrollbar { height: 4px; }
+  .nav-row::-webkit-scrollbar-thumb { background: #ccc; border-radius: 2px; }
+
+  .nav-btn {
+    padding: 6px 14px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fff;
+    font-family: inherit;
+    font-size: 8pt;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    color: #555;
+  }
+
+  .nav-btn:hover { background: #f5f5f5; border-color: #999; }
+
+  .nav-btn.nav-active { color: #fff; border-color: transparent; }
+  .nav-btn.nav-active[data-value="knowledge"] { background: #2980B9; }
+  .nav-btn.nav-active[data-value="financial"] { background: #27AE60; }
+  .nav-btn.nav-active[data-value="selfreliance"] { background: #E74C3C; }
+  .nav-btn.nav-active[data-value="patience"] { background: #8E44AD; }
+  .nav-btn.nav-active[data-value="neversettling"] { background: #D4A017; }
+
+  .nav-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+  }
+
+  .nav-arrow {
+    padding: 8px 20px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fff;
+    font-family: inherit;
+    font-size: 9pt;
+    font-weight: 600;
+    cursor: pointer;
+    color: #555;
+    transition: all 0.2s;
+  }
+
+  .nav-arrow:hover { background: #f5f5f5; border-color: #999; }
+  .nav-arrow:disabled { opacity: 0.3; cursor: default; }
+
+  .nav-page-info {
+    font-size: 9pt;
+    color: #999;
+  }
+
+  .macro-section { display: none; }
+  .macro-section.visible { display: block; }
+
+  /* Episode Cards (Solo Cast & Podcast) */
+  .episode-card {
+    border-left: 4px solid #ccc;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    border-radius: 0 8px 8px 0;
+    background: #fafafa;
+    page-break-inside: avoid;
+  }
+
+  .episode-card h3 {
+    font-size: 12pt;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .episode-meta-tag {
+    display: inline-block;
+    font-size: 7pt;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 3px;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  .episode-section-label {
+    font-size: 7pt;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #999;
+    margin-top: 10px;
+    margin-bottom: 4px;
+  }
+
+  .episode-cold-open {
+    font-size: 10pt;
+    font-style: italic;
+    color: #333;
+    padding: 8px 12px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    line-height: 1.5;
+    border-left: 3px solid #ddd;
+    background: #fff;
+  }
+
+  .episode-list {
+    font-size: 9pt;
+    color: #555;
+    line-height: 1.6;
+    padding-left: 20px;
+    margin-bottom: 8px;
+  }
+
+  .episode-list li {
+    margin-bottom: 4px;
+  }
+
+  .episode-text {
+    font-size: 9pt;
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 6px;
+  }
+
+  .episode-text strong {
+    color: #1a1a1a;
+  }
+
+  .episode-pivot {
+    font-size: 10pt;
+    font-weight: 600;
+    color: #1a1a1a;
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin: 10px 0;
+    border-left: 3px solid;
+    background: #fff;
+  }
+
+  .coming-soon {
+    text-align: center;
+    padding: 60px 20px;
+    color: #bbb;
+    font-size: 12pt;
+    font-weight: 300;
+  }
+
+  .coming-soon h3 {
+    font-size: 16pt;
+    font-weight: 700;
+    color: #ccc;
+    margin-bottom: 8px;
+  }
+
+  /* Print: only show active macro */
+  @media print {
+    .nav-bar { display: none !important; }
+    .nav-bottom { display: none !important; }
+    .nav-bottom-section { display: none !important; }
+    .primary-tabs { display: none !important; }
+    .macro-section { display: none !important; }
+    .macro-section.visible { display: block !important; }
+    body {
+      font-size: 9.5pt;
+      padding: 0;
+      max-width: 100%;
+    }
+    .cover {
+      min-height: 100vh;
+      justify-content: center;
+      padding: 0 1in;
+    }
+    .cover .brand-tag { display: none; }
+    .nano-card { break-inside: avoid; }
+    .macro-header { break-before: page; }
+    .episode-card { break-inside: avoid; }
+  }
+
+  /* Scroll indicator on cover */
+  .scroll-hint {
+    display: none;
+  }
+
+  /* Mobile Responsive */
+  @media screen and (max-width: 768px) {
+    body {
+      padding: 0 16px;
+      font-size: 9pt;
+    }
+
+    .cover {
+      padding: 40px 16px 24px;
+      min-height: 85vh;
+    }
+
+    .cover h1 {
+      font-size: 22pt;
+    }
+
+    .cover .subtitle {
+      font-size: 12pt;
+    }
+
+    .cover .values-row {
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .cover .value-chip {
+      font-size: 7pt;
+      padding: 6px 14px;
+    }
+
+    .scroll-hint {
+      display: block;
+      margin-top: 32px;
+      font-size: 9pt;
+      color: #bbb;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    .toc-item {
+      font-size: 10pt;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      padding: 10px 8px;
+      margin: 0 -8px;
+      border-radius: 8px;
+      -webkit-tap-highlight-color: rgba(0,0,0,0.05);
+    }
+
+    .toc-item:active {
+      background: #eee;
+    }
+
+    .nav-bar {
+      padding: 10px 0;
+    }
+
+    .nav-row {
+      gap: 8px;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 6px;
+    }
+
+    .nav-row::after {
+      content: '';
+      min-width: 1px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      font-size: 8pt;
+      padding: 10px 14px;
+      min-height: 44px;
+      scroll-snap-align: start;
+      flex-shrink: 0;
+      -webkit-tap-highlight-color: rgba(0,0,0,0.05);
+    }
+
+    .nav-btn:active {
+      transform: scale(0.96);
+    }
+
+    .macro-header {
+      padding: 16px 0 12px;
+    }
+
+    .macro-header h2 {
+      font-size: 16pt;
+    }
+
+    .nano-card {
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .nano-opener {
+      font-size: 9pt;
+      padding: 6px 10px;
+    }
+
+    .nav-arrow {
+      padding: 12px 20px;
+      font-size: 9pt;
+      min-height: 48px;
+      -webkit-tap-highlight-color: rgba(0,0,0,0.05);
+    }
+
+    .nav-arrow:active {
+      background: #eee;
+    }
+
+    .nav-bottom {
+      margin-top: 24px;
+      padding-top: 12px;
+    }
+
+    .primary-tabs {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .primary-tab {
+      padding: 10px 16px;
+      font-size: 9pt;
+      min-height: 44px;
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    body {
+      padding: 0 12px;
+    }
+
+    .cover {
+      padding: 24px 8px 16px;
+    }
+
+    .cover h1 {
+      font-size: 18pt;
+    }
+
+    .cover .subtitle {
+      font-size: 11pt;
+      margin-bottom: 24px;
+    }
+
+    .cover .meta {
+      font-size: 8pt;
+    }
+
+    .macro-header h2 {
+      font-size: 14pt;
+    }
+
+    .micro-header h3 {
+      font-size: 10pt;
+    }
+
+    .nano-question {
+      font-size: 9pt;
+    }
+
+    .nano-direction {
+      font-size: 8pt;
+    }
+
+    .toc h2 {
+      font-size: 14pt;
+    }
+
+    .nav-btn {
+      font-size: 7.5pt;
+      padding: 10px 12px;
+    }
+
+    .primary-tab {
+      padding: 10px 12px;
+      font-size: 8pt;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover">
+  <div class="brand-tag">WRK Marketing</div>
+  <h1>Najee Owens</h1>
+  <div class="subtitle">Content Strategy &mdash; Full Pipeline</div>
+  <div class="divider"></div>
+  <div class="meta">
+    12 Macros &bull; 96 Micros &bull; 64 Shoot-Ready Nanos &bull; 29 Solo Cast Episodes &bull; 12 Podcast Episodes<br>
+    Each section includes: Brand Foundation &bull; Content Architecture &bull; Shoot List &bull; Solo Cast &bull; Podcast Plans
+  </div>
+  <div class="values-row">
+    <span class="value-chip knowledge">Knowledge &amp; Self-Education</span>
+    <span class="value-chip financial">Financial Discipline</span>
+    <span class="value-chip selfreliance">Self-Reliance</span>
+    <span class="value-chip patience">Calculated Patience</span>
+    <span class="value-chip neversettling">Never Settling</span>
+  </div>
+  <div style="margin-top: 24px; font-size: 8pt; color: #bbb;">May 2026 &bull; Confidential</div>
+  <div class="scroll-hint">&darr; Scroll down to explore &darr;</div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc">
+  <h2>Contents</h2>
+
+  <div class="toc-section">
+    <h3 class="knowledge">Knowledge &amp; Self-Education</h3>
+    <div class="toc-item" onclick="switchToShootList(); goTo(1)"><span class="toc-macro">Macro 1 &mdash; The Warehouse MBA</span><span class="toc-count">3 micros &bull; 9 nanos</span></div>
+    <div class="toc-item" onclick="switchToShootList(); goTo(2)"><span class="toc-macro">Macro 2 &mdash; Absorbing Excellence</span><span class="toc-count">3 micros &bull; 9 nanos</span></div>
+    <div class="toc-item" onclick="switchToShootList(); goTo(3)"><span class="toc-macro">Macro 3 &mdash; Learning While Earning</span><span class="toc-count">3 micros &bull; 9 nanos</span></div>
+  </div>
+
+  <div class="toc-section">
+    <h3 class="financial">Financial Discipline</h3>
+    <div class="toc-item" onclick="switchToShootList(); goTo(4)"><span class="toc-macro">Macro 4 &mdash; Money That Multiplies</span><span class="toc-count">3 micros &bull; 9 nanos</span></div>
+    <div class="toc-item" onclick="switchToShootList(); goTo(5)"><span class="toc-macro">Macro 5 &mdash; The Scarcity Advantage</span><span class="toc-count">3 micros &bull; 9 nanos</span></div>
+    <div class="toc-item" onclick="switchToShootList(); goTo(6)"><span class="toc-macro">Macro 6 &mdash; Wealth vs. Flash</span><span class="toc-count">3 micros &bull; 9 nanos</span></div>
+  </div>
+
+  <div class="toc-section">
+    <h3 class="selfreliance">Self-Reliance</h3>
+    <div class="toc-item" onclick="switchToShootList(); goTo(7)"><span class="toc-macro">Macro 7 &mdash; Built From Nothing</span><span class="toc-count">3 micros &bull; 9 nanos</span></div>
+    <div class="toc-item" onclick="switchToShootList(); goTo(8)"><span class="toc-macro">Macro 8 &mdash; Never Ask Anything</span><span class="toc-count">1 micro &bull; 1 nano</span></div>
+  </div>
+
+  <div class="toc-section">
+    <h3 class="patience">Calculated Patience</h3>
+    <div class="toc-item" onclick="switchToShootList(); goTo(9)"><span class="toc-macro">Macro 9 &mdash; The Quiet Assassin</span><span class="toc-count">Coming soon</span></div>
+    <div class="toc-item" onclick="switchToShootList(); goTo(10)"><span class="toc-macro">Macro 10 &mdash; Strategic Timing</span><span class="toc-count">Coming soon</span></div>
+  </div>
+
+  <div class="toc-section">
+    <h3 class="neversettling">Never Settling</h3>
+    <div class="toc-item" onclick="switchToShootList(); goTo(11)"><span class="toc-macro">Macro 11 &mdash; Raising the Floor</span><span class="toc-count">Coming soon</span></div>
+    <div class="toc-item" onclick="switchToShootList(); goTo(12)"><span class="toc-macro">Macro 12 &mdash; No Ceiling Mentality</span><span class="toc-count">Coming soon</span></div>
+  </div>
+</div>
+
+<!-- PRIMARY TABS -->
+<div class="primary-tabs" id="primaryTabs">
+  <button class="primary-tab tab-active" onclick="switchTab('shootlist')">Shoot List</button>
+  <button class="primary-tab" onclick="switchTab('solocast')">Solo Cast</button>
+  <button class="primary-tab" onclick="switchTab('podcast')">Podcast</button>
+</div>
+
+<!-- ============================================================ -->
+<!-- SHOOT LIST SECTION -->
+<!-- ============================================================ -->
+<div class="primary-section visible" id="section-shootlist">
+
+<!-- NAVIGATION BAR -->
+<div class="nav-bar visible" id="navBar">
+  <div class="nav-row">
+    <button class="nav-btn nav-active" data-value="knowledge" data-macro="1" onclick="goTo(1)">1. Warehouse MBA</button>
+    <button class="nav-btn" data-value="knowledge" data-macro="2" onclick="goTo(2)">2. Absorbing Excellence</button>
+    <button class="nav-btn" data-value="knowledge" data-macro="3" onclick="goTo(3)">3. Learning While Earning</button>
+    <button class="nav-btn" data-value="financial" data-macro="4" onclick="goTo(4)">4. Money Multiplies</button>
+    <button class="nav-btn" data-value="financial" data-macro="5" onclick="goTo(5)">5. Scarcity Advantage</button>
+    <button class="nav-btn" data-value="financial" data-macro="6" onclick="goTo(6)">6. Wealth vs. Flash</button>
+    <button class="nav-btn" data-value="selfreliance" data-macro="7" onclick="goTo(7)">7. Built From Nothing</button>
+    <button class="nav-btn" data-value="selfreliance" data-macro="8" onclick="goTo(8)">8. Never Ask Anything</button>
+    <button class="nav-btn" data-value="patience" data-macro="9" onclick="goTo(9)">9. Quiet Assassin</button>
+    <button class="nav-btn" data-value="patience" data-macro="10" onclick="goTo(10)">10. Strategic Timing</button>
+    <button class="nav-btn" data-value="neversettling" data-macro="11" onclick="goTo(11)">11. Raising the Floor</button>
+    <button class="nav-btn" data-value="neversettling" data-macro="12" onclick="goTo(12)">12. No Ceiling</button>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- MACRO 1 — KNOWLEDGE: The Warehouse MBA -->
+<!-- ============================================================ -->
+
+<div class="macro-section visible" id="macro-1">
+<div class="macro-header">
+  <span class="macro-number">Macro 1 of 12</span>
+  <span class="core-value-tag knowledge">Knowledge &amp; Self-Education</span>
+  <h2>The Warehouse MBA</h2>
+</div>
+
+<div class="micro-header">
+  <span class="micro-number">Micro 1</span>
+  <h3>Why I chose $10/hour warehouse work over college debt during the recession</h3>
+</div>
+
+<div class="nano-card knowledge-border knowledge-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">Most people would see a $10/hour warehouse job as rock bottom. What did you see that they missed?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">While everyone else was taking on $50K in student loans, I took a $10/hour warehouse job and learned more about business in 6 months than most people learn in 4 years of college.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Explain the strategic thinking behind choosing experience over credentials during the recession. Hit on what you learned about logistics, operations, and work ethic that no classroom could teach. <strong>Land on:</strong> why real-world education beats theoretical learning.</div>
+  <span class="hook-tag">Contrarian Take</span>
+</div>
+
+<div class="nano-card knowledge-border knowledge-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">What was going through your mind when your girlfriend got pregnant and you had to choose between college and providing?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">My girlfriend was pregnant, I had no degree, and the recession just hit &mdash; most people would call that the worst timing ever. I called it clarity.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Walk through the moment of decision and what it revealed about priorities. Talk about how necessity creates focus that privilege can't. <strong>Land on:</strong> why constraints force better decisions than options.</div>
+  <span class="hook-tag">Emotional Scene</span>
+</div>
+
+<div class="nano-card knowledge-border knowledge-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">How do you explain to someone that a warehouse job was actually your business school?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">I learned supply chain management, inventory control, and team dynamics for $10 an hour &mdash; MBA programs charge $200K to teach you the same thing from a textbook.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Break down the specific business skills you absorbed. Connect each warehouse task to a business principle. <strong>Land on:</strong> why hands-on learning creates deeper understanding than theoretical study.</div>
+  <span class="hook-tag">Bold Claim</span>
+</div>
+
+<div class="micro-header">
+  <span class="micro-number">Micro 2</span>
+  <h3>How Frito-Lay route management taught me more than any business school could</h3>
+</div>
+
+<div class="nano-card knowledge-border knowledge-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">What did driving a Frito-Lay truck teach you about business that surprised you?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">Most people think driving a delivery truck is mindless work. I was getting a PhD in customer psychology, territory management, and profit optimization.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Detail the business lessons hidden in route work &mdash; customer behavior patterns, inventory management, territory optimization. Show how you extracted business principles from every stop. <strong>Land on:</strong> why every job is a business education if you're paying attention.</div>
+  <span class="hook-tag">Reframe</span>
+</div>
+
+<div class="nano-card knowledge-border knowledge-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">How did you turn a delivery route into your personal business laboratory?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">I wasn't just delivering chips &mdash; I was studying why some stores sold 10x more than others, what made customers buy, and how to optimize profit per square foot.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Explain your analytical approach to the route. Talk about patterns you noticed between high-performing and low-performing accounts. <strong>Land on:</strong> how observation becomes education when you ask the right questions.</div>
+  <span class="hook-tag">Curiosity Gap</span>
+</div>
+
+<div class="nano-card knowledge-border knowledge-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">What's the most valuable lesson Frito-Lay accidentally taught you about money?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">Frito-Lay taught me that the person stocking the shelves often understands profit margins better than the person running the company.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Share insights about how front-line workers see inefficiencies that management misses. Connect to broader principle about ground-level intelligence. <strong>Land on:</strong> why proximity to problems creates better solutions than distance from them.</div>
+  <span class="hook-tag">Contrarian Take</span>
+</div>
+
+<div class="micro-header">
+  <span class="micro-number">Micro 3</span>
+  <h3>The bank teller position that unlocked my understanding of money flow</h3>
+</div>
+
+<div class="nano-card knowledge-border knowledge-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">What did you see working as a bank teller that most people never get to witness?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">As a bank teller, I watched rich people's money habits for 8 hours a day &mdash; and most of them were doing everything wrong.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Describe what you observed about how different income levels handled money. Detail the patterns that revealed who was building wealth versus who was just moving money around. <strong>Land on:</strong> the key insight about money behavior versus money amount.</div>
+  <span class="hook-tag">Behind-the-Scenes Insight</span>
+</div>
+
+<div class="nano-card knowledge-border knowledge-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">How did handling other people's money every day change your relationship with your own money?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">When you process hundreds of transactions daily, you start seeing money as data instead of emotion &mdash; and that changes everything.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Explain how the bank teller role depersonalized money for you. Talk about seeing patterns in cash flow that revealed wealth-building principles. <strong>Land on:</strong> why understanding money as a system matters more than the amount you have.</div>
+  <span class="hook-tag">Mindset Shift</span>
+</div>
+
+<div class="nano-card knowledge-border knowledge-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">What money pattern did you notice at the bank that completely changed your financial strategy?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">I noticed the customers with the most money coming in also had the most money going out &mdash; and the ones building wealth were almost invisible.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Detail the difference between high cash flow and wealth accumulation that you observed. Explain how this shaped your understanding of retention versus acquisition. <strong>Land on:</strong> why quiet wealth beats loud money every time.</div>
+  <span class="hook-tag">Pattern Recognition</span>
+</div>
+
+<div class="nav-bottom nav-bottom-section">
+  <button class="nav-arrow" disabled>&larr; Previous</button>
+  <span class="nav-page-info">Macro 1 of 12</span>
+  <button class="nav-arrow" onclick="goTo(2)">Next &rarr;</button>
+</div>
+</div><!-- end macro-1 -->
+
+<!-- ============================================================ -->
+<!-- MACRO 2 — KNOWLEDGE: Absorbing Excellence -->
+<!-- ============================================================ -->
+
+<div class="macro-section" id="macro-2">
+<div class="macro-header">
+  <span class="macro-number">Macro 2 of 12</span>
+  <span class="core-value-tag knowledge">Knowledge &amp; Self-Education</span>
+  <h2>Absorbing Excellence</h2>
+</div>
+
+<div class="micro-header">
+  <span class="micro-number">Micro 1</span>
+  <h3>How I study successful people the way others study textbooks</h3>
+</div>
+
+<div class="nano-card knowledge-border knowledge-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">What's your system for learning from successful people without them realizing they're teaching you?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">I can absorb the skills, talent, and knowledge of others like Rogue from X-Men &mdash; and most people have no idea they're being studied.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Explain your observation and analysis process for extracting lessons from successful people. Detail how you identify patterns in their decision-making and behavior. <strong>Land on:</strong> why being a student of people is more valuable than being a student of books.</div>
+  <span class="hook-tag">Superpower Analogy</span>
+</div>
+
+<div class="nano-card knowledge-border knowledge-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">How do you extract lessons from someone's success without just copying their tactics?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">Most people copy what successful people do. I study why they do it &mdash; and that's where the real power is.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Distinguish between surface-level copying and principle-level understanding. Give examples of how you dig deeper into the reasoning behind successful actions. <strong>Land on:</strong> why principles transfer but tactics don't.</div>
+  <span class="hook-tag">Deeper Strategy</span>
+</div>
+
+<div class="nano-card knowledge-border knowledge-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">What's the difference between networking and knowledge extraction?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">Everyone wants to network with successful people. I want to decode them &mdash; there's a big difference.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Explain your analytical approach versus typical networking approaches. Detail how you turn conversations into learning opportunities. <strong>Land on:</strong> why understanding someone's thinking process is more valuable than knowing them personally.</div>
+  <span class="hook-tag">Strategic Distinction</span>
+</div>
+
+<div class="micro-header">
+  <span class="micro-number">Micro 2</span>
+  <h3>The Rogue method: extracting superpowers from every mentor I meet</h3>
+</div>
+
+<div class="nano-card knowledge-border knowledge-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">How do you identify which 'superpower' to extract from each person you meet?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">Every successful person has one superpower that drives everything else &mdash; most people miss it because they're distracted by the results.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Explain how you identify the core strength or principle that drives someone's success. Give examples of different superpowers you've identified and absorbed. <strong>Land on:</strong> why focusing on one core strength per person is more effective than trying to copy everything.</div>
+  <span class="hook-tag">Pattern Recognition</span>
+</div>
+
+<div class="nano-card knowledge-border knowledge-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">What's the most unexpected place you've extracted a valuable business lesson?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">I learned my most valuable negotiation technique from watching a janitor handle a difficult property manager &mdash; success lessons are everywhere if you're looking.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Share the story of extracting a lesson from an unexpected source. Detail what you learned and how you applied it. <strong>Land on:</strong> why the best teachers often don't know they're teaching.</div>
+  <span class="hook-tag">Unexpected Source</span>
+</div>
+
+<div class="nano-card knowledge-border knowledge-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">How do you know when you've successfully absorbed someone's skill versus just understanding it intellectually?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">There's a moment when someone else's skill becomes your instinct &mdash; that's when you know the absorption worked.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Describe the difference between intellectual understanding and skill integration. Explain your process for testing and applying absorbed abilities. <strong>Land on:</strong> why practice is what transforms observation into capability.</div>
+  <span class="hook-tag">Mastery Insight</span>
+</div>
+
+<div class="micro-header">
+  <span class="micro-number">Micro 3</span>
+  <h3>Why I watch how wealthy people fail more than how they succeed</h3>
+</div>
+
+<div class="nano-card knowledge-border knowledge-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">Why do you study wealthy people's failures more than their successes?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">My brother made $600K a month in the NBA and ended up with $50K &mdash; watching smart people fail teaches you more than watching them win.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Explain why failure patterns are more instructive than success patterns. Detail what you learned from your brother's financial mistakes and other wealthy people's errors. <strong>Land on:</strong> why understanding failure prevents repetition while success can't be directly copied.</div>
+  <span class="hook-tag">Contrarian Learning</span>
+</div>
+
+<div class="nano-card knowledge-border knowledge-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">What's the most common mistake you see wealthy people make with their money?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">I've watched millionaires go broke faster than minimum wage workers &mdash; and it's always the same mistake.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Identify the pattern of lifestyle inflation and poor money management among high earners. Give specific examples without naming names. <strong>Land on:</strong> why income level doesn't correlate with financial intelligence.</div>
+  <span class="hook-tag">Shocking Pattern</span>
+</div>
+
+<div class="nano-card knowledge-border knowledge-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">How has studying wealthy people's mistakes shaped your own financial strategy?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">Every wealthy person's mistake became a rule I refuse to break &mdash; their failures are my guardrails.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Connect observed mistakes to your personal financial principles. Show how negative examples created positive boundaries. <strong>Land on:</strong> why learning what not to do is as valuable as learning what to do.</div>
+  <span class="hook-tag">Wisdom Extraction</span>
+</div>
+
+<div class="nav-bottom nav-bottom-section">
+  <button class="nav-arrow" onclick="goTo(1)">&larr; Previous</button>
+  <span class="nav-page-info">Macro 2 of 12</span>
+  <button class="nav-arrow" onclick="goTo(3)">Next &rarr;</button>
+</div>
+</div><!-- end macro-2 -->
+
+<!-- ============================================================ -->
+<!-- MACRO 3 — KNOWLEDGE: Learning While Earning -->
+<!-- ============================================================ -->
+
+<div class="macro-section" id="macro-3">
+<div class="macro-header">
+  <span class="macro-number">Macro 3 of 12</span>
+  <span class="core-value-tag knowledge">Knowledge &amp; Self-Education</span>
+  <h2>Learning While Earning</h2>
+</div>
+
+<div class="micro-header">
+  <span class="micro-number">Micro 1</span>
+  <h3>The last time I worked purely for money (and why I'll never do it again)</h3>
+</div>
+
+<div class="nano-card knowledge-border knowledge-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">When did you realize you were trading time for money instead of building skills for wealth?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">My last job at Frito-Lay was the last time I worked solely for money &mdash; from then on, I only work to learn and gain experience.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Describe the mindset shift from paycheck thinking to skill-building thinking. Explain what triggered this realization and how it changed your job selection criteria. <strong>Land on:</strong> why skills compound but paychecks don't.</div>
+  <span class="hook-tag">Pivotal Moment</span>
+</div>
+
+<div class="nano-card knowledge-border knowledge-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">How do you calculate the real value of a job beyond the salary?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">Most people negotiate salary. I negotiate access &mdash; to systems, to knowledge, to problems I can't solve yet.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Explain your framework for evaluating learning opportunities versus financial compensation. Detail what kinds of access and experience you prioritize. <strong>Land on:</strong> why the right low-paying job beats the wrong high-paying job.</div>
+  <span class="hook-tag">Strategic Thinking</span>
+</div>
+
+<div class="nano-card knowledge-border knowledge-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">What changed in your career once you stopped chasing paychecks and started chasing education?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">The moment I stopped working for money and started working for knowledge, my income became unlimited.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Detail the practical and financial results of this mindset shift. Show how focusing on learning led to better opportunities and higher earnings. <strong>Land on:</strong> why education is the only investment that pays dividends forever.</div>
+  <span class="hook-tag">Transformation Result</span>
+</div>
+
+<div class="micro-header">
+  <span class="micro-number">Micro 2</span>
+  <h3>How to negotiate learning opportunities disguised as job responsibilities</h3>
+</div>
+
+<div class="nano-card knowledge-border knowledge-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">How do you get your employer to pay you to learn skills that will help you leave them?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">I convinced every boss to train me for my next job without them realizing that was the plan.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Explain your approach to positioning learning requests as business benefits. Give examples of how you framed skill development as problem-solving for the company. <strong>Land on:</strong> why alignment of interests creates win-win learning opportunities.</div>
+  <span class="hook-tag">Strategic Manipulation (Positive)</span>
+</div>
+
+<div class="nano-card knowledge-border knowledge-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">What's your technique for expanding your role beyond your job description?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">I never stayed within my job description because job descriptions are limitations disguised as clarity.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Detail how you identified gaps and inefficiencies to expand your responsibilities. Explain how solving adjacent problems gave you broader experience. <strong>Land on:</strong> why job descriptions are starting points, not boundaries.</div>
+  <span class="hook-tag">Boundary Breaking</span>
+</div>
+
+<div class="nano-card knowledge-border knowledge-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">How do you turn mundane job tasks into valuable skill development?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">Every boring task contains a business lesson if you're paying attention &mdash; I never did mindless work, even when the work seemed mindless.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Give specific examples of extracting learning from routine tasks. Show how you found complexity and principles in simple work. <strong>Land on:</strong> why mindset transforms any job into education.</div>
+  <span class="hook-tag">Reframe Perspective</span>
+</div>
+
+<div class="micro-header">
+  <span class="micro-number">Micro 3</span>
+  <h3>Why I stayed in positions longer than my paycheck justified</h3>
+</div>
+
+<div class="nano-card knowledge-border knowledge-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">How do you know when you've extracted all the learning value from a job?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">I stayed in every job until I could do my boss's job better than they could &mdash; that's when I knew it was time to move on.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Explain your criteria for determining learning completion versus learning opportunity. Detail how you assessed skill mastery and knowledge gaps. <strong>Land on:</strong> why learning completion should drive job transitions, not salary dissatisfaction.</div>
+  <span class="hook-tag">Mastery Benchmark</span>
+</div>
+
+<div class="nano-card knowledge-border knowledge-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">What's the cost of leaving a job before you've learned everything it can teach you?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">Most people quit jobs too early and miss the most valuable lessons &mdash; the ones that only come after you've mastered the basics.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Discuss the deeper learning that happens after initial competence. Explain what advanced insights become available with time and mastery. <strong>Land on:</strong> why patience in learning pays compound returns in capability.</div>
+  <span class="hook-tag">Patience Payoff</span>
+</div>
+
+<div class="nano-card knowledge-border knowledge-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">How did you resist the temptation to chase higher salaries when you were still learning?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">I turned down jobs that paid twice as much because the education wasn't worth the money &mdash; best decision I ever made.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Share specific examples of choosing learning over earning. Explain the long-term financial benefits of this approach. <strong>Land on:</strong> why short-term income sacrifices create long-term wealth opportunities.</div>
+  <span class="hook-tag">Counterintuitive Choice</span>
+</div>
+
+<div class="nav-bottom nav-bottom-section">
+  <button class="nav-arrow" onclick="goTo(2)">&larr; Previous</button>
+  <span class="nav-page-info">Macro 3 of 12</span>
+  <button class="nav-arrow" onclick="goTo(4)">Next &rarr;</button>
+</div>
+</div><!-- end macro-3 -->
+
+<!-- ============================================================ -->
+<!-- MACRO 4 — FINANCIAL: Money That Multiplies -->
+<!-- ============================================================ -->
+
+<div class="macro-section" id="macro-4">
+<div class="macro-header">
+  <span class="macro-number">Macro 4 of 12</span>
+  <span class="core-value-tag financial">Financial Discipline</span>
+  <h2>Money That Multiplies</h2>
+</div>
+
+<div class="micro-header">
+  <span class="micro-number">Micro 1</span>
+  <h3>Why recurring revenue is the only wealth that matters</h3>
+</div>
+
+<div class="nano-card financial-border financial-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">What's the fundamental difference between making money once and building wealth systems?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">Most entrepreneurs are just creating expensive jobs for themselves &mdash; real wealth comes from payment in perpetuity, not one-time payouts.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Distinguish between transactional income and systematic wealth. Explain why recurring revenue creates true financial freedom. <strong>Land on:</strong> how to structure any opportunity for ongoing returns rather than single transactions.</div>
+  <span class="hook-tag">Wealth Distinction</span>
+</div>
+
+<div class="nano-card financial-border financial-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">How do you structure deals so you get paid long after you stop working?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">I learned to structure every deal for payment in perpetuity &mdash; money that comes in whether I'm working, sleeping, or on vacation.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Explain your approach to creating ongoing revenue streams from business activities. Give examples of how you structure agreements for recurring payments. <strong>Land on:</strong> why systems work when you don't.</div>
+  <span class="hook-tag">Financial Freedom</span>
+</div>
+
+<div class="nano-card financial-border financial-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">What's wrong with the way most people think about income?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">Most people trade time for money, but wealthy people trade systems for money &mdash; there's a massive difference.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Contrast hourly/project thinking with systematic thinking. Explain how to shift from personal labor to scalable systems. <strong>Land on:</strong> why your time should become less relevant to your income over time.</div>
+  <span class="hook-tag">Mindset Correction</span>
+</div>
+
+<div class="micro-header">
+  <span class="micro-number">Micro 2</span>
+  <h3>The $600K/month NBA brother who ended up with $50K (and what it taught me)</h3>
+</div>
+
+<div class="nano-card financial-border financial-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">What did watching your brother make and lose millions teach you about money management?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">My brother made $600K a month in the NBA and ended up with $50K &mdash; watching someone that smart with money fail taught me everything.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Detail the specific mistakes your brother made with lifestyle inflation and poor investment choices. Connect his experience to broader principles about wealth preservation. <strong>Land on:</strong> how his failure became your financial blueprint for what not to do.</div>
+  <span class="hook-tag">Shocking Example</span>
+</div>
+
+<div class="nano-card financial-border financial-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">How do you avoid the lifestyle inflation trap that catches most high earners?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">I watched my brother's $600K monthly salary disappear into cars, jewelry, and bad investments &mdash; I decided to do the opposite of everything he did.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Explain your strategy for maintaining discipline despite increasing income. Detail specific choices you make to avoid lifestyle creep. <strong>Land on:</strong> why your expenses should grow slower than your income.</div>
+  <span class="hook-tag">Cautionary Wisdom</span>
+</div>
+
+<div class="nano-card financial-border financial-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">What's the difference between making a lot of money and keeping a lot of money?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">Making money is a skill, but keeping money is a discipline &mdash; my brother mastered the first and failed at the second.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Distinguish between earning ability and retention ability. Explain the habits and systems required for wealth preservation. <strong>Land on:</strong> why what you don't spend matters more than what you earn.</div>
+  <span class="hook-tag">Critical Distinction</span>
+</div>
+
+<div class="micro-header">
+  <span class="micro-number">Micro 3</span>
+  <h3>How I structure deals for payment in perpetuity, not one-time payouts</h3>
+</div>
+
+<div class="nano-card financial-border financial-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">How do you negotiate deals that keep paying you long after the initial work is done?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">I never do one-time deals anymore &mdash; if I can't structure it for ongoing payments, I don't do the deal.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Explain your framework for identifying recurring revenue opportunities in any situation. Detail negotiation strategies for converting transactional deals to subscription-style arrangements. <strong>Land on:</strong> why consistent small payments beat large one-time payments.</div>
+  <span class="hook-tag">Deal Structure</span>
+</div>
+
+<div class="nano-card financial-border financial-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">What's your method for turning any skill or service into recurring revenue?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">Every skill can be packaged for recurring revenue if you think about the ongoing problem it solves instead of the one-time solution it provides.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Show how to reframe skills from project-based to subscription-based thinking. Give examples of transforming one-time services into ongoing value delivery. <strong>Land on:</strong> why recurring problems need recurring solutions.</div>
+  <span class="hook-tag">Business Model Shift</span>
+</div>
+
+<div class="nano-card financial-border financial-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">How do you spot the difference between cash flow opportunities and cash trap opportunities?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">Most business opportunities are cash traps disguised as cash flow &mdash; here's how to tell the difference before you get stuck.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Detail the warning signs of businesses that require constant input versus those that generate independent output. Explain evaluation criteria for true passive income versus disguised jobs. <strong>Land on:</strong> why scalability determines real value.</div>
+  <span class="hook-tag">Opportunity Assessment</span>
+</div>
+
+<div class="nav-bottom nav-bottom-section">
+  <button class="nav-arrow" onclick="goTo(3)">&larr; Previous</button>
+  <span class="nav-page-info">Macro 4 of 12</span>
+  <button class="nav-arrow" onclick="goTo(5)">Next &rarr;</button>
+</div>
+</div><!-- end macro-4 -->
+
+<!-- ============================================================ -->
+<!-- MACRO 5 — FINANCIAL: The Scarcity Advantage -->
+<!-- ============================================================ -->
+
+<div class="macro-section" id="macro-5">
+<div class="macro-header">
+  <span class="macro-number">Macro 5 of 12</span>
+  <span class="core-value-tag financial">Financial Discipline</span>
+  <h2>The Scarcity Advantage</h2>
+</div>
+
+<div class="micro-header">
+  <span class="micro-number">Micro 1</span>
+  <h3>How growing up with lights cut off made me a better investor</h3>
+</div>
+
+<div class="nano-card financial-border financial-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">How did growing up in poverty give you advantages that wealthy kids don't have?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">Growing up with the lights cut off taught me to see opportunities that people who always had money miss completely.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Explain how scarcity created resourcefulness and opportunity recognition skills. Detail specific advantages your difficult background provides in business situations. <strong>Land on:</strong> why comfort breeds blindness while struggle breeds vision.</div>
+  <span class="hook-tag">Advantage Reframe</span>
+</div>
+
+<div class="nano-card financial-border financial-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">What did washing clothes in sinks teach you about business?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">When you're washing clothes in sinks because the washer's broken, you learn resourcefulness that no MBA program can teach.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Connect specific childhood hardships to business problem-solving abilities. Show how scarcity forced creativity and efficiency. <strong>Land on:</strong> why constraint-based thinking creates better solutions than resource-abundant thinking.</div>
+  <span class="hook-tag">Resourcefulness Lesson</span>
+</div>
+
+<div class="nano-card financial-border financial-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">How do you use your poverty background as a competitive advantage in acquisitions?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">I still think like I'm broke even at $3M monthly targets &mdash; and that desperation gives me an edge that comfortable people don't have.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Explain how maintaining scarcity mindset creates urgency and precision in business decisions. Detail how this contrasts with complacent wealthy competitors. <strong>Land on:</strong> why hunger is more valuable than comfort in business.</div>
+  <span class="hook-tag">Competitive Edge</span>
+</div>
+
+<div class="micro-header">
+  <span class="micro-number">Micro 2</span>
+  <h3>Why saving $100 at 16 without working was my first business lesson</h3>
+</div>
+
+<div class="nano-card financial-border financial-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">How did you save $100 as a 16-year-old without having a job?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">At 16, I saved $100 without working by keeping change my father gave me at the grocery store &mdash; that taught me my first lesson about money creation.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Tell the story of accumulating change and what it revealed about finding money in existing systems. Connect to broader principles about identifying overlooked value and opportunities. <strong>Land on:</strong> why small accumulations teach discipline that large windfalls can't.</div>
+  <span class="hook-tag">Origin Story</span>
+</div>
+
+<div class="nano-card financial-border financial-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">What did saving change teach you about wealth building that most people miss?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">Saving grocery store change taught me that money is everywhere if you're disciplined enough to capture it instead of spending it.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Explain the discipline and systematic thinking required for small-scale saving. Show how this translates to larger wealth-building principles. <strong>Land on:</strong> why people who can't save small amounts can't build large amounts.</div>
+  <span class="hook-tag">Foundational Principle</span>
+</div>
+
+<div class="nano-card financial-border financial-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">How does your first $100 saved connect to your current acquisition strategy?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">The same patience that helped me save $100 in change is what lets me wait years for the right acquisition deal.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Draw the connection between early discipline habits and current business patience. Show how small-scale success principles scale to large-scale opportunities. <strong>Land on:</strong> why character formed in small things determines capability in big things.</div>
+  <span class="hook-tag">Pattern Consistency</span>
+</div>
+
+<div class="micro-header">
+  <span class="micro-number">Micro 3</span>
+  <h3>The discipline muscle that poverty builds (and privilege destroys)</h3>
+</div>
+
+<div class="nano-card financial-border financial-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">What discipline advantages do people from difficult backgrounds have over people born wealthy?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">Poverty builds discipline muscles that privilege destroys &mdash; and in business, that discipline muscle is everything.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Compare the work ethic and decision-making patterns of scarcity-raised versus abundance-raised people. Give specific examples of how hardship creates business advantages. <strong>Land on:</strong> why struggle is education that money can't buy.</div>
+  <span class="hook-tag">Class Advantage Reversal</span>
+</div>
+
+<div class="nano-card financial-border financial-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">How do you maintain the discipline that poverty taught you as your wealth increases?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">The hardest part of building wealth is keeping the discipline that created it once you don't need it to survive.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Explain your strategies for preserving scarcity-driven habits despite abundance. Detail specific practices that prevent comfort-based complacency. <strong>Land on:</strong> why maintaining struggle mindset is essential for continued growth.</div>
+  <span class="hook-tag">Wealth Preservation</span>
+</div>
+
+<div class="nano-card financial-border financial-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">What happens to people's business judgment when they've never experienced real financial pressure?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">People who've never been broke make terrible financial decisions because they don't understand what money really costs.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Analyze how financial comfort leads to poor business judgment and risk assessment. Give examples of how pressure-tested people outperform privileged people in business. <strong>Land on:</strong> why desperation creates better decision-making than comfort.</div>
+  <span class="hook-tag">Judgment Analysis</span>
+</div>
+
+<div class="nav-bottom nav-bottom-section">
+  <button class="nav-arrow" onclick="goTo(4)">&larr; Previous</button>
+  <span class="nav-page-info">Macro 5 of 12</span>
+  <button class="nav-arrow" onclick="goTo(6)">Next &rarr;</button>
+</div>
+</div><!-- end macro-5 -->
+
+<!-- ============================================================ -->
+<!-- MACRO 6 — FINANCIAL: Wealth vs. Flash -->
+<!-- ============================================================ -->
+
+<div class="macro-section" id="macro-6">
+<div class="macro-header">
+  <span class="macro-number">Macro 6 of 12</span>
+  <span class="core-value-tag financial">Financial Discipline</span>
+  <h2>Wealth vs. Flash</h2>
+</div>
+
+<div class="micro-header">
+  <span class="micro-number">Micro 1</span>
+  <h3>Why displaying wealth before building it destroys both</h3>
+</div>
+
+<div class="nano-card financial-border financial-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">What's wrong with showing off money before you've actually built wealth?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">Displaying wealth before building it is the fastest way to ensure you'll never actually have either.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Explain how premature lifestyle inflation prevents wealth accumulation. Detail the psychology and mathematics of showing versus growing money. <strong>Land on:</strong> why quiet wealth building beats loud money spending every time.</div>
+  <span class="hook-tag">Wealth Destruction</span>
+</div>
+
+<div class="nano-card financial-border financial-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">How does trying to look successful prevent people from becoming successful?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">Most people are too busy looking successful to actually become successful &mdash; the image destroys the reality.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Analyze how status spending diverts resources from wealth building. Show the opportunity cost of appearance versus investment. <strong>Land on:</strong> why invisibility during building phase maximizes final results.</div>
+  <span class="hook-tag">Success Paradox</span>
+</div>
+
+<div class="nano-card financial-border financial-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">What's the difference between wealth and the appearance of wealth?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">Wealth whispers while poverty shouts &mdash; the people flashing money usually have the least, and the people with the most are invisible.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Distinguish between actual net worth and lifestyle appearance. Give examples of how real wealth behaves versus performed wealth. <strong>Land on:</strong> why true wealth doesn't need to advertise itself.</div>
+  <span class="hook-tag">Appearance vs. Reality</span>
+</div>
+
+<div class="micro-header">
+  <span class="micro-number">Micro 2</span>
+  <h3>The NBA brother's mistake: lifestyle inflation without wealth foundation</h3>
+</div>
+
+<div class="nano-card financial-border financial-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">How did your brother spend $600K per month and still end up broke?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">My brother made $600K a month and spent $650K a month &mdash; the math of going broke is simpler than people think.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Break down the specific spending patterns that consumed his brother's NBA income. Detail how lifestyle inflation exceeded income growth. <strong>Land on:</strong> why spending discipline matters more at high income levels, not less.</div>
+  <span class="hook-tag">Math Revelation</span>
+</div>
+
+<div class="nano-card financial-border financial-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">What specific purchases destroyed your brother's wealth that seemed like good ideas at the time?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">Cars, jewelry, and bad investments &mdash; my brother's financial destruction followed the same pattern as every lottery winner who goes broke.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Detail the categories of spending that consumed wealth without building assets. Explain how each purchase category fails to preserve or grow money. <strong>Land on:</strong> why depreciating purchases are wealth destruction disguised as wealth display.</div>
+  <span class="hook-tag">Spending Analysis</span>
+</div>
+
+<div class="nano-card financial-border financial-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">What would you tell your brother now about money management if you could go back?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">If I could tell my brother one thing about his NBA money, it would be: your lifestyle should be based on your lowest year, not your highest year.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Explain the principle of living below peak earnings to account for income variability. Detail how conservative lifestyle choices preserve wealth through income fluctuations. <strong>Land on:</strong> why consistency beats peaks in wealth building.</div>
+  <span class="hook-tag">Retrospective Wisdom</span>
+</div>
+
+<div class="micro-header">
+  <span class="micro-number">Micro 3</span>
+  <h3>How I stayed frugal while scaling from $10/hour to acquisitions</h3>
+</div>
+
+<div class="nano-card financial-border financial-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">How do you resist lifestyle inflation as your income grows?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">I still drive used cars while buying businesses &mdash; because I learned the difference between looking successful and being financially free.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Explain your personal strategies for maintaining spending discipline despite income growth. Give specific examples of frugal choices you maintain. <strong>Land on:</strong> why your lifestyle should lag your income by several years.</div>
+  <span class="hook-tag">Discipline Example</span>
+</div>
+
+<div class="nano-card financial-border financial-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">What's your framework for deciding when it's okay to upgrade your lifestyle?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">I have a rule: my lifestyle can only upgrade after my passive income covers the new expense for two years.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Detail your criteria for lifestyle improvements based on wealth foundation rather than current income. Explain how you ensure sustainable upgrades. <strong>Land on:</strong> why premature upgrading destroys long-term wealth.</div>
+  <span class="hook-tag">Decision Framework</span>
+</div>
+
+<div class="nano-card financial-border financial-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">How do you handle the social pressure to spend money when you're making more?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">People expect you to flash money when you make money &mdash; but expectations are just other people's limitations on your wealth.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Address the social dynamics and peer pressure around lifestyle upgrades. Explain strategies for maintaining personal standards despite external expectations. <strong>Land on:</strong> why other people's opinions shouldn't drive your financial decisions.</div>
+  <span class="hook-tag">Social Pressure Resistance</span>
+</div>
+
+<div class="nav-bottom nav-bottom-section">
+  <button class="nav-arrow" onclick="goTo(5)">&larr; Previous</button>
+  <span class="nav-page-info">Macro 6 of 12</span>
+  <button class="nav-arrow" onclick="goTo(7)">Next &rarr;</button>
+</div>
+</div><!-- end macro-6 -->
+
+<!-- ============================================================ -->
+<!-- MACRO 7 — SELF-RELIANCE: Built From Nothing -->
+<!-- ============================================================ -->
+
+<div class="macro-section" id="macro-7">
+<div class="macro-header">
+  <span class="macro-number">Macro 7 of 12</span>
+  <span class="core-value-tag selfreliance">Self-Reliance</span>
+  <h2>Built From Nothing</h2>
+</div>
+
+<div class="micro-header">
+  <span class="micro-number">Micro 1</span>
+  <h3>The moment I realized no one was coming to save me (and why that's good)</h3>
+</div>
+
+<div class="nano-card selfreliance-border selfreliance-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">When did you realize you were completely on your own financially?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">The moment I realized no one was coming to save me was the moment I became capable of saving myself.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Tell the story of recognizing complete self-reliance was necessary. Explain how this realization shifted your mindset and actions. <strong>Land on:</strong> why dependence on others limits your potential while self-reliance unlocks it.</div>
+  <span class="hook-tag">Awakening Moment</span>
+</div>
+
+<div class="nano-card selfreliance-border selfreliance-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">How did accepting that you had no safety net change your approach to risk?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">When you have no family money to fall back on, every decision becomes a calculated risk instead of a gamble.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Explain how lack of safety net forced better decision-making and planning. Detail how this created more careful analysis of opportunities and threats. <strong>Land on:</strong> why constraints create better judgment than cushions.</div>
+  <span class="hook-tag">Risk Calculation</span>
+</div>
+
+<div class="nano-card selfreliance-border selfreliance-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">What advantages do people with no family wealth have over people with trust funds?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">Having no family money forced me to build skills that trust fund kids never develop &mdash; and those skills are worth more than the money.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Compare the capabilities developed through necessity versus those developed through comfort. Show how self-made skills transfer while inherited advantages don't. <strong>Land on:</strong> why capability beats capital in the long run.</div>
+  <span class="hook-tag">Advantage Reversal</span>
+</div>
+
+<div class="micro-header">
+  <span class="micro-number">Micro 2</span>
+  <h3>How my father's refusal to help became my greatest gift</h3>
+</div>
+
+<div class="nano-card selfreliance-border selfreliance-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">How did your father refusing to help you see your child being born change your life?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">My father refused to help me see my child born &mdash; and that rejection taught me to never ask anyone for anything ever again.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Tell the emotional story of this rejection and how it shaped your self-reliance principles. Explain the lesson about dependency versus independence. <strong>Land on:</strong> how this painful moment created lifelong strength.</div>
+  <span class="hook-tag">Transformation Through Pain</span>
+</div>
+
+<div class="nano-card selfreliance-border selfreliance-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">What did your father's rejection teach you about asking for help in business?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">The day my father said no to helping me changed everything &mdash; I learned that asking creates dependency, but independence creates power.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Connect the personal rejection to business principles about self-reliance. Explain how this experience shaped your approach to business relationships and negotiations. <strong>Land on:</strong> why never needing help makes you more valuable to everyone.</div>
+  <span class="hook-tag">Business Lesson From Personal Pain</span>
+</div>
+
+<div class="nano-card selfreliance-border selfreliance-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">How do you thank someone for refusing to help you when you needed it most?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">I should thank my father for saying no &mdash; because that rejection forced me to become someone who never needs to ask.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Reframe the rejection as a gift that built character and capability. Show how the pain became the foundation for strength. <strong>Land on:</strong> why the hardest lessons create the most valuable capabilities.</div>
+  <span class="hook-tag">Gratitude Reframe</span>
+</div>
+
+<div class="micro-header">
+  <span class="micro-number">Micro 3</span>
+  <h3>Building from zero with no family wealth, no inheritance, no safety net</h3>
+</div>
+
+<div class="nano-card selfreliance-border selfreliance-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">What does it really mean to be self-made in a world where most successful people had help?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">Self-made isn't a badge of honor &mdash; it's just what happens when no one else will make you.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Define what truly self-made means beyond the motivational rhetoric. Explain the practical differences in building without external support. <strong>Land on:</strong> why self-made is necessity, not choice, for people from certain backgrounds.</div>
+  <span class="hook-tag">Reality Check</span>
+</div>
+
+<div class="nano-card selfreliance-border selfreliance-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">How do you build wealth when you're starting with literally nothing?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">Starting with nothing isn't a disadvantage &mdash; it's clarity. You know exactly what you need to build because you don't have any of it.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Reframe starting from zero as an advantage in terms of clarity and motivation. Explain how having nothing eliminates confusion about priorities. <strong>Land on:</strong> why zero is the clearest starting point for building.</div>
+  <span class="hook-tag">Zero Advantage</span>
+</div>
+
+<div class="nano-card selfreliance-border selfreliance-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">What mindset shift is required to go from survival mode to wealth building mode?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">The hardest transition isn't from broke to rich &mdash; it's from survival thinking to abundance building.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Explain the psychological shift required to move beyond immediate needs to long-term wealth building. Detail how scarcity thinking both helps and hurts in different phases. <strong>Land on:</strong> why mindset evolution is required for wealth evolution.</div>
+  <span class="hook-tag">Mindset Transition</span>
+</div>
+
+<div class="nav-bottom nav-bottom-section">
+  <button class="nav-arrow" onclick="goTo(6)">&larr; Previous</button>
+  <span class="nav-page-info">Macro 7 of 12</span>
+  <button class="nav-arrow" onclick="goTo(8)">Next &rarr;</button>
+</div>
+</div><!-- end macro-7 -->
+
+<!-- ============================================================ -->
+<!-- MACRO 8 — SELF-RELIANCE: Never Ask Anything -->
+<!-- ============================================================ -->
+
+<div class="macro-section" id="macro-8">
+<div class="macro-header">
+  <span class="macro-number">Macro 8 of 12</span>
+  <span class="core-value-tag selfreliance">Self-Reliance</span>
+  <h2>Never Ask Anything</h2>
+</div>
+
+<div class="micro-header">
+  <span class="micro-number">Micro 1</span>
+  <h3>Why asking for help damages relationships more than it builds them</h3>
+</div>
+
+<div class="nano-card selfreliance-border selfreliance-bg">
+  <div class="nano-label">Question You Ask</div>
+  <div class="nano-question">Why do you believe asking for help actually hurts relationships?</div>
+  <div class="nano-label">Suggested Opener</div>
+  <div class="nano-opener">Never ask anyone for anything &mdash; asking creates dependency, damages relationships, and makes you less valuable to everyone.</div>
+  <div class="nano-label">Direction</div>
+  <div class="nano-direction">Explain the power dynamics and psychological effects of asking versus giving in relationships. Detail how requests change the balance and perception in professional and personal connections. <strong>Land on:</strong> why self-sufficiency makes you more attractive to help.</div>
+  <span class="hook-tag">Relationship Dynamics</span>
+</div>
+
+<div class="nav-bottom nav-bottom-section">
+  <button class="nav-arrow" onclick="goTo(7)">&larr; Previous</button>
+  <span class="nav-page-info">Macro 8 of 12</span>
+  <button class="nav-arrow" onclick="goTo(9)">Next &rarr;</button>
+</div>
+</div><!-- end macro-8 -->
+
+<!-- ============================================================ -->
+<!-- MACRO 9 — PATIENCE: The Quiet Assassin (Coming Soon) -->
+<!-- ============================================================ -->
+
+<div class="macro-section" id="macro-9">
+<div class="macro-header">
+  <span class="macro-number">Macro 9 of 12</span>
+  <span class="core-value-tag patience">Calculated Patience</span>
+  <h2>The Quiet Assassin</h2>
+</div>
+<div class="coming-soon">
+  <h3>Coming Soon</h3>
+  <p>Nano content for this macro is currently in development.</p>
+</div>
+<div class="nav-bottom nav-bottom-section">
+  <button class="nav-arrow" onclick="goTo(8)">&larr; Previous</button>
+  <span class="nav-page-info">Macro 9 of 12</span>
+  <button class="nav-arrow" onclick="goTo(10)">Next &rarr;</button>
+</div>
+</div><!-- end macro-9 -->
+
+<!-- ============================================================ -->
+<!-- MACRO 10 — PATIENCE: Strategic Timing (Coming Soon) -->
+<!-- ============================================================ -->
+
+<div class="macro-section" id="macro-10">
+<div class="macro-header">
+  <span class="macro-number">Macro 10 of 12</span>
+  <span class="core-value-tag patience">Calculated Patience</span>
+  <h2>Strategic Timing</h2>
+</div>
+<div class="coming-soon">
+  <h3>Coming Soon</h3>
+  <p>Nano content for this macro is currently in development.</p>
+</div>
+<div class="nav-bottom nav-bottom-section">
+  <button class="nav-arrow" onclick="goTo(9)">&larr; Previous</button>
+  <span class="nav-page-info">Macro 10 of 12</span>
+  <button class="nav-arrow" onclick="goTo(11)">Next &rarr;</button>
+</div>
+</div><!-- end macro-10 -->
+
+<!-- ============================================================ -->
+<!-- MACRO 11 — NEVER SETTLING: Raising the Floor (Coming Soon) -->
+<!-- ============================================================ -->
+
+<div class="macro-section" id="macro-11">
+<div class="macro-header">
+  <span class="macro-number">Macro 11 of 12</span>
+  <span class="core-value-tag neversettling">Never Settling</span>
+  <h2>Raising the Floor</h2>
+</div>
+<div class="coming-soon">
+  <h3>Coming Soon</h3>
+  <p>Nano content for this macro is currently in development.</p>
+</div>
+<div class="nav-bottom nav-bottom-section">
+  <button class="nav-arrow" onclick="goTo(10)">&larr; Previous</button>
+  <span class="nav-page-info">Macro 11 of 12</span>
+  <button class="nav-arrow" onclick="goTo(12)">Next &rarr;</button>
+</div>
+</div><!-- end macro-11 -->
+
+<!-- ============================================================ -->
+<!-- MACRO 12 — NEVER SETTLING: No Ceiling Mentality (Coming Soon) -->
+<!-- ============================================================ -->
+
+<div class="macro-section" id="macro-12">
+<div class="macro-header">
+  <span class="macro-number">Macro 12 of 12</span>
+  <span class="core-value-tag neversettling">Never Settling</span>
+  <h2>No Ceiling Mentality</h2>
+</div>
+<div class="coming-soon">
+  <h3>Coming Soon</h3>
+  <p>Nano content for this macro is currently in development.</p>
+</div>
+<div class="nav-bottom nav-bottom-section">
+  <button class="nav-arrow" onclick="goTo(11)">&larr; Previous</button>
+  <span class="nav-page-info">Macro 12 of 12</span>
+  <button class="nav-arrow" disabled>Next &rarr;</button>
+</div>
+</div><!-- end macro-12 -->
+
+</div><!-- end section-shootlist -->
+
+<!-- ============================================================ -->
+<!-- SOLO CAST SECTION -->
+<!-- ============================================================ -->
+<div class="primary-section" id="section-solocast">
+
+<div style="padding: 24px 0 16px; border-bottom: 2px solid #1a1a1a; margin-bottom: 24px;">
+  <span style="font-size: 9pt; color: #999;">29 Episodes</span>
+  <h2 style="font-size: 20pt; font-weight: 700; letter-spacing: -0.5px;">Solo Cast Episodes</h2>
+</div>
+
+<!-- Solo Cast Episode 1 -->
+<div class="episode-card knowledge-border">
+  <span class="episode-meta-tag knowledge">Knowledge &amp; Self-Education &bull; Macro 1</span>
+  <h3>Episode 1: I Dropped Out of College and Made $10/Hour. Best Decision of My Life.</h3>
+  <div class="episode-section-label">Micros Covered</div>
+  <div class="episode-text">Micros 1, 6</div>
+  <div class="episode-section-label">Cold Open</div>
+  <div class="episode-cold-open">2007. My girlfriend's pregnant, the recession just hit, and everyone's telling me I'm destroying my future by dropping out of college. Instead, I took a $10/hour warehouse job that taught me more about business than any MBA program ever could.</div>
+  <div class="episode-section-label">Story Arc</div>
+  <ol class="episode-list">
+    <li>The choice: Stay in college racking up debt or take warehouse work during the recession</li>
+    <li>What I learned moving boxes that business school never teaches</li>
+    <li>How I turned every supervisor into a free business consultant</li>
+    <li>The skills I extracted that set up everything that came after</li>
+    <li>Why your "dead-end" job might be your most valuable classroom right now</li>
+  </ol>
+  <div class="episode-section-label">Teaching Point</div>
+  <div class="episode-text"><strong>"Every job is a classroom if you're smart enough to extract the curriculum."</strong></div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Direct challenge about seeing opportunity where others see dead ends + "The warehouse was just the beginning."</div>
+  <div class="episode-section-label">CTA</div>
+  <div class="episode-text"><strong>"Stop waiting for the perfect opportunity and start extracting value from where you are right now."</strong></div>
+</div>
+
+<!-- Solo Cast Episode 2 -->
+<div class="episode-card knowledge-border">
+  <span class="episode-meta-tag knowledge">Knowledge &amp; Self-Education &bull; Macro 1</span>
+  <h3>Episode 2: How I Built a Skills Matrix From 7 Years of Strategic Job Hopping</h3>
+  <div class="episode-section-label">Micros Covered</div>
+  <div class="episode-text">Micros 2, 3, 5, 8</div>
+  <div class="episode-section-label">Cold Open</div>
+  <div class="episode-cold-open">Frito-Lay to Staples to bank teller to property management. Everyone thought I couldn't keep a job. Truth is, I was building something none of them could see.</div>
+  <div class="episode-section-label">Story Arc</div>
+  <ol class="episode-list">
+    <li>The intentional career design: choosing learning over earning at every step</li>
+    <li>Frito-Lay routes teaching me logistics and customer psychology</li>
+    <li>Bank teller revealing money flow and financial systems</li>
+    <li>Property management showing me the difference between income and wealth</li>
+    <li>How each job became a prerequisite for acquisition mastery</li>
+    <li>The compound effect of strategic skill stacking</li>
+  </ol>
+  <div class="episode-section-label">Teaching Point</div>
+  <div class="episode-text"><strong>"Your career isn't about climbing one ladder&mdash;it's about collecting the tools to build your own."</strong></div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Connect back to current acquisition success as proof of the system + challenge about their current role</div>
+  <div class="episode-section-label">CTA</div>
+  <div class="episode-text"><strong>"Look at your current position and ask: What skill am I supposed to be mastering here?"</strong></div>
+</div>
+
+<!-- Solo Cast Episode 3 -->
+<div class="episode-card knowledge-border">
+  <span class="episode-meta-tag knowledge">Knowledge &amp; Self-Education &bull; Macro 1</span>
+  <h3>Episode 3: How I Turned Every Boss Into a Free Consultant (Without Them Knowing)</h3>
+  <div class="episode-section-label">Micros Covered</div>
+  <div class="episode-text">Micros 4, 7</div>
+  <div class="episode-section-label">Cold Open</div>
+  <div class="episode-cold-open">Staples sales floor, 2010. While everyone else was complaining about rejection, I was studying human psychology and getting paid to practice. My manager had no idea he was teaching me acquisition negotiation.</div>
+  <div class="episode-section-label">Story Arc</div>
+  <ol class="episode-list">
+    <li>The Staples revelation: sales rejection as human behavior laboratory</li>
+    <li>How I studied my managers' decision-making patterns</li>
+    <li>The questions I asked that extracted their experience without them realizing</li>
+    <li>Turning workplace conflicts into negotiation masterclasses</li>
+    <li>Why most people waste their access to free business education</li>
+  </ol>
+  <div class="episode-section-label">Teaching Point</div>
+  <div class="episode-text"><strong>"Every boss has lessons to teach if you're smart enough to extract them without asking."</strong></div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Reframe their current workplace dynamics as untapped education + specific challenge</div>
+  <div class="episode-section-label">CTA</div>
+  <div class="episode-text"><strong>"Start seeing your workplace as your personal business school, and every interaction as a case study."</strong></div>
+</div>
+
+<!-- Solo Cast Episode 4 -->
+<div class="episode-card knowledge-border">
+  <span class="episode-meta-tag knowledge">Knowledge &amp; Self-Education &bull; Macro 2</span>
+  <h3>Episode 4: I Study Rich People Like X-Men's Rogue Absorbs Powers</h3>
+  <div class="episode-section-label">Micros Covered</div>
+  <div class="episode-text">Micros 1, 2, 8</div>
+  <div class="episode-section-label">Cold Open</div>
+  <div class="episode-cold-open">Most people study successful people to copy their tactics. I study them like Rogue from X-Men&mdash;to absorb their actual superpowers and make them mine.</div>
+  <div class="episode-section-label">Story Arc</div>
+  <ol class="episode-list">
+    <li>The Rogue realization: you can extract abilities from anyone</li>
+    <li>How I turn every conversation into knowledge extraction</li>
+    <li>The difference between copying what they do vs. absorbing how they think</li>
+    <li>My system for identifying which "powers" are worth absorbing</li>
+    <li>Why most people learn from the wrong teachers entirely</li>
+  </ol>
+  <div class="episode-section-label">Teaching Point</div>
+  <div class="episode-text"><strong>"You can absorb the skills, talent, and knowledge of others if you approach learning like acquisition instead of imitation."</strong></div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Challenge them to identify whose "powers" they need to absorb + tactical next step</div>
+  <div class="episode-section-label">CTA</div>
+  <div class="episode-text"><strong>"Pick one person whose thinking you want to absorb, and start studying how they process decisions."</strong></div>
+</div>
+
+<!-- Solo Cast Episode 5 -->
+<div class="episode-card knowledge-border">
+  <span class="episode-meta-tag knowledge">Knowledge &amp; Self-Education &bull; Macro 2</span>
+  <h3>Episode 5: Why I Study How Rich People Fail More Than How They Succeed</h3>
+  <div class="episode-section-label">Micros Covered</div>
+  <div class="episode-text">Micros 3, 6</div>
+  <div class="episode-section-label">Cold Open</div>
+  <div class="episode-cold-open">My brother made $600,000 a month in the NBA and ended up with $50,000. That failure taught me more about wealth than any success story ever could.</div>
+  <div class="episode-section-label">Story Arc</div>
+  <ol class="episode-list">
+    <li>The NBA brother lesson: how someone can make millions and lose it all</li>
+    <li>Why failure reveals principles that success stories hide</li>
+    <li>The patterns I noticed in wealthy people who lost everything</li>
+    <li>How studying failure prevents the mistakes success blinds you to</li>
+    <li>Why most people learn from the wrong examples</li>
+  </ol>
+  <div class="episode-section-label">Teaching Point</div>
+  <div class="episode-text"><strong>"Wealthy people's failures reveal the principles their successes never teach."</strong></div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Connect back to his current discipline and challenge about learning from the right examples</div>
+  <div class="episode-section-label">CTA</div>
+  <div class="episode-text"><strong>"Find someone who had what you want and lost it, and study exactly how they lost it."</strong></div>
+</div>
+
+<!-- Solo Cast Episode 6 -->
+<div class="episode-card knowledge-border">
+  <span class="episode-meta-tag knowledge">Knowledge &amp; Self-Education &bull; Macro 2</span>
+  <h3>Episode 6: How My Wife Expanded My $60K Ceiling to $3M Without Changing My Work Ethic</h3>
+  <div class="episode-section-label">Micros Covered</div>
+  <div class="episode-text">Micros 4, 5, 7</div>
+  <div class="episode-section-label">Cold Open</div>
+  <div class="episode-cold-open">I was proud of my $60,000 annual goal until Sesealy looked at me and said, 'That's too small.' She didn't change my work ethic&mdash;she changed my imagination.</div>
+  <div class="episode-section-label">Story Arc</div>
+  <ol class="episode-list">
+    <li>The $60K ceiling I thought was ambitious</li>
+    <li>Sesealy's challenge that shattered my limiting beliefs</li>
+    <li>How she showed me acquisition thinking vs. salary thinking</li>
+    <li>The difference between absorbing tactics and absorbing vision</li>
+    <li>Why most people need someone to expand their sense of what's possible</li>
+  </ol>
+  <div class="episode-section-label">Teaching Point</div>
+  <div class="episode-text"><strong>"Sometimes you need to absorb someone else's belief in your potential before you can access your own."</strong></div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Challenge about who in their life might be thinking too small + specific reframe</div>
+  <div class="episode-section-label">CTA</div>
+  <div class="episode-text"><strong>"Find someone who sees bigger possibilities for you than you see for yourself, and start absorbing their vision."</strong></div>
+</div>
+
+<!-- Solo Cast Episode 7 -->
+<div class="episode-card knowledge-border">
+  <span class="episode-meta-tag knowledge">Knowledge &amp; Self-Education &bull; Macro 3</span>
+  <h3>Episode 7: The Last Time I Worked Purely for Money (And Why I'll Never Do It Again)</h3>
+  <div class="episode-section-label">Micros Covered</div>
+  <div class="episode-text">Micros 1, 4</div>
+  <div class="episode-section-label">Cold Open</div>
+  <div class="episode-cold-open">My last job at Frito-Lay would be the last time I worked solely for money. From that moment on, every role became a classroom, every boss became a teacher, every challenge became curriculum. Here's how to turn any job into acquisition training.</div>
+  <div class="episode-section-label">Story Arc</div>
+  <ol class="episode-list">
+    <li>The Frito-Lay realization: working for paychecks is a trap</li>
+    <li>The decision to prioritize learning over earning</li>
+    <li>How this mindset shift changed every job I took afterward</li>
+    <li>The compound interest of skills vs. the inflation trap of salary thinking</li>
+    <li>Why most people stay trapped in the earning mindset</li>
+  </ol>
+  <div class="episode-section-label">Teaching Point</div>
+  <div class="episode-text"><strong>"The compound interest of skills always beats the linear growth of salary."</strong></div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Challenge about their current relationship with work + specific reframe</div>
+  <div class="episode-section-label">CTA</div>
+  <div class="episode-text"><strong>"Ask yourself: What am I learning in my current role that's more valuable than what I'm earning?"</strong></div>
+</div>
+
+<!-- Solo Cast Episode 8 -->
+<div class="episode-card knowledge-border">
+  <span class="episode-meta-tag knowledge">Knowledge &amp; Self-Education &bull; Macro 3</span>
+  <h3>Episode 8: How to Turn Any Job Into Acquisition Training Ground</h3>
+  <div class="episode-section-label">Micros Covered</div>
+  <div class="episode-text">Micros 2, 5, 6</div>
+  <div class="episode-section-label">Cold Open</div>
+  <div class="episode-cold-open">Property management wasn't just about collecting rent&mdash;it was my MBA in cash flow, asset valuation, and deal structure. Every role can become your acquisition training ground if you know what to extract.</div>
+  <div class="episode-section-label">Story Arc</div>
+  <ol class="episode-list">
+    <li>How I reframed property management as acquisition education</li>
+    <li>The specific skills I extracted that apply to every deal now</li>
+    <li>How to negotiate learning opportunities disguised as job responsibilities</li>
+    <li>Why staying "overqualified" gives you knowledge extraction advantages</li>
+    <li>The questions that reveal learning potential in any position</li>
+  </ol>
+  <div class="episode-section-label">Teaching Point</div>
+  <div class="episode-text"><strong>"Every job trains you for acquisition if you're extracting the right curriculum."</strong></div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Specific framework for seeing their current role as training + challenge</div>
+  <div class="episode-section-label">CTA</div>
+  <div class="episode-text"><strong>"Identify three acquisition skills you could be learning in your current position, and start extracting them."</strong></div>
+</div>
+
+<!-- Solo Cast Episode 9 -->
+<div class="episode-card knowledge-border">
+  <span class="episode-meta-tag knowledge">Knowledge &amp; Self-Education &bull; Macro 3</span>
+  <h3>Episode 9: Why I Stayed in Positions Longer Than My Paycheck Justified</h3>
+  <div class="episode-section-label">Micros Covered</div>
+  <div class="episode-text">Micros 3, 7, 8</div>
+  <div class="episode-section-label">Cold Open</div>
+  <div class="episode-cold-open">Everyone thought I was crazy for staying in jobs that underpaid me. They didn't understand&mdash;I wasn't there for the paycheck. I was there for the education, and you can't rush real learning.</div>
+  <div class="episode-section-label">Story Arc</div>
+  <ol class="episode-list">
+    <li>The bank teller position that taught me money flow systems</li>
+    <li>Why rushing through jobs destroys the learning opportunity</li>
+    <li>How to extract maximum knowledge before moving on</li>
+    <li>The interview questions that reveal learning potential</li>
+    <li>Why most people leave jobs right when the real education begins</li>
+  </ol>
+  <div class="episode-section-label">Teaching Point</div>
+  <div class="episode-text"><strong>"Real learning has its own timeline, and you can't rush expertise."</strong></div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Challenge about patience in their current learning situation + tactical advice</div>
+  <div class="episode-section-label">CTA</div>
+  <div class="episode-text"><strong>"Before you leave your current position, ask: Have I extracted everything this role can teach me?"</strong></div>
+</div>
+
+<!-- Solo Cast Episode 10 -->
+<div class="episode-card financial-border">
+  <span class="episode-meta-tag financial">Financial Discipline &bull; Macro 4</span>
+  <h3>Episode 10: My NBA Brother Made $600K a Month and Ended Up With $50K</h3>
+  <div class="episode-section-label">Micros Covered</div>
+  <div class="episode-text">Micros 2, 4</div>
+  <div class="episode-section-label">Cold Open</div>
+  <div class="episode-cold-open">My brother played in the NBA, made $600,000 a month, and ended up with $50,000 when it was over. That taught me the difference between making money and building wealth.</div>
+  <div class="episode-section-label">Story Arc</div>
+  <ol class="episode-list">
+    <li>The NBA brother's rise and fall</li>
+    <li>How high income without systems equals eventual poverty</li>
+    <li>The lifestyle inflation trap that destroys wealth faster than you build it</li>
+    <li>One-time payouts vs. recurring revenue systems</li>
+    <li>Why most entrepreneurs are just creating expensive jobs for themselves</li>
+  </ol>
+  <div class="episode-section-label">Teaching Point</div>
+  <div class="episode-text"><strong>"Making money and building wealth are completely different skills."</strong></div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Challenge about their current money-making vs. wealth-building strategy</div>
+  <div class="episode-section-label">CTA</div>
+  <div class="episode-text"><strong>"Look at your current income and ask: Is this building wealth or just paying bills?"</strong></div>
+</div>
+
+<!-- Solo Cast Episode 11 -->
+<div class="episode-card financial-border">
+  <span class="episode-meta-tag financial">Financial Discipline &bull; Macro 4</span>
+  <h3>Episode 11: Why Recurring Revenue Is the Only Wealth That Matters</h3>
+  <div class="episode-section-label">Micros Covered</div>
+  <div class="episode-text">Micros 1, 6, 7</div>
+  <div class="episode-section-label">Cold Open</div>
+  <div class="episode-cold-open">Payment in perpetuity. Four words that changed how I structure every deal. If it doesn't keep paying after I stop working, it's not wealth&mdash;it's just an expensive hobby.</div>
+  <div class="episode-section-label">Story Arc</div>
+  <ol class="episode-list">
+    <li>The recurring revenue revelation</li>
+    <li>How I structure deals for ongoing payments instead of one-time payouts</li>
+    <li>The difference between cash flow and cash traps</li>
+    <li>My framework for turning any skill into recurring streams</li>
+    <li>Why most people chase money instead of building money systems</li>
+  </ol>
+  <div class="episode-section-label">Teaching Point</div>
+  <div class="episode-text"><strong>"Wealth is money that works while you sleep, not money you work to earn."</strong></div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Specific challenge about building recurring systems + tactical first step</div>
+  <div class="episode-section-label">CTA</div>
+  <div class="episode-text"><strong>"Identify one skill you have that could generate recurring revenue instead of one-time payments."</strong></div>
+</div>
+
+<!-- Solo Cast Episode 12 -->
+<div class="episode-card financial-border">
+  <span class="episode-meta-tag financial">Financial Discipline &bull; Macro 4</span>
+  <h3>Episode 12: How to Spot Cash Flow vs. Cash Trap Opportunities</h3>
+  <div class="episode-section-label">Micros Covered</div>
+  <div class="episode-text">Micros 5, 8</div>
+  <div class="episode-section-label">Cold Open</div>
+  <div class="episode-cold-open">Most opportunities that look like money-makers are actually money-traps. Here's how I tell the difference before I waste time on deals that will never build real wealth.</div>
+  <div class="episode-section-label">Story Arc</div>
+  <ol class="episode-list">
+    <li>The cash trap vs. cash flow framework</li>
+    <li>Red flags that reveal one-time-payout thinking</li>
+    <li>How to evaluate whether an opportunity builds systems or just generates income</li>
+    <li>The acquisition models that keep paying long after initial work</li>
+    <li>Why most deals fail the wealth-building test</li>
+  </ol>
+  <div class="episode-section-label">Teaching Point</div>
+  <div class="episode-text"><strong>"If an opportunity requires your constant presence to generate money, it's a trap, not wealth."</strong></div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Challenge them to evaluate their current opportunities through this lens</div>
+  <div class="episode-section-label">CTA</div>
+  <div class="episode-text"><strong>"Audit your current income sources and identify which are building wealth vs. which are just paying you."</strong></div>
+</div>
+
+<!-- Solo Cast Episode 13 -->
+<div class="episode-card financial-border">
+  <span class="episode-meta-tag financial">Financial Discipline &bull; Macro 5</span>
+  <h3>Episode 13: How Growing Up Poor Made Me a Better Investor</h3>
+  <div class="episode-section-label">Micros Covered</div>
+  <div class="episode-text">Micros 1, 2, 8</div>
+  <div class="episode-section-label">Cold Open</div>
+  <div class="episode-cold-open">Lights cut off, washing clothes in sinks, $100 saved at 16 without working. Most people see poverty as a disadvantage. I see it as the best business education I never asked for.</div>
+  <div class="episode-section-label">Story Arc</div>
+  <ol class="episode-list">
+    <li>The childhood poverty experience</li>
+    <li>How saving $100 at 16 became my first business lesson</li>
+    <li>The discipline muscle that scarcity builds vs. privilege destroys</li>
+    <li>How financial trauma becomes competitive advantage in acquisitions</li>
+    <li>Why I never want to forget what $10/hour desperation feels like</li>
+  </ol>
+  <div class="episode-section-label">Teaching Point</div>
+  <div class="episode-text"><strong>"Scarcity teaches you discipline that abundance never can."</strong></div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Reframe their struggles as competitive advantages + challenge</div>
+  <div class="episode-section-label">CTA</div>
+  <div class="episode-text"><strong>"Look at your current constraints and ask: What discipline is this teaching me that advantage never could?"</strong></div>
+</div>
+
+<!-- Solo Cast Episode 14 -->
+<div class="episode-card financial-border">
+  <span class="episode-meta-tag financial">Financial Discipline &bull; Macro 5</span>
+  <h3>Episode 14: The Scarcity Mindset That Creates Abundance</h3>
+  <div class="episode-section-label">Micros Covered</div>
+  <div class="episode-text">Micros 4, 5, 6</div>
+  <div class="episode-section-label">Cold Open</div>
+  <div class="episode-cold-open">Everyone tells you to think abundant to become wealthy. I still think like I'm broke even at $3M monthly targets, and that's exactly why I keep growing wealth instead of losing it.</div>
+  <div class="episode-section-label">Story Arc</div>
+  <ol class="episode-list">
+    <li>Why abundance thinking fails most people</li>
+    <li>How resourcefulness beats resources every time</li>
+    <li>The scarcity-forged habits that compound wealth</li>
+    <li>Why I maintain poor-person discipline at rich-person income levels</li>
+    <li>The difference between scarcity mindset and scarcity discipline</li>
+  </ol>
+  <div class="episode-section-label">Teaching Point</div>
+  <div class="episode-text"><strong>"Scarcity discipline with abundance opportunity creates unstoppable wealth."</strong></div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Challenge about maintaining discipline as they grow + specific tactics</div>
+  <div class="episode-section-label">CTA</div>
+  <div class="episode-text"><strong>"Identify one scarcity-taught habit you should never abandon, no matter how much you grow."</strong></div>
+</div>
+
+<!-- Solo Cast Episode 15 -->
+<div class="episode-card financial-border">
+  <span class="episode-meta-tag financial">Financial Discipline &bull; Macro 6</span>
+  <h3>Episode 15: Why Your Car Payment Reveals More Than Your Bank Account</h3>
+  <div class="episode-section-label">Micros Covered</div>
+  <div class="episode-text">Micros 4, 7</div>
+  <div class="episode-section-label">Cold Open</div>
+  <div class="episode-cold-open">I drive used cars while buying businesses. Most people do the opposite. That's why they look successful while I am successful.</div>
+  <div class="episode-section-label">Story Arc</div>
+  <ol class="episode-list">
+    <li>The car payment revelation about financial priorities</li>
+    <li>How displaying wealth before building it destroys both</li>
+    <li>Why I stayed frugal while scaling to acquisitions</li>
+    <li>The invisible wealth habits that compound while flash subtracts</li>
+    <li>What your spending reveals about your wealth-building discipline</li>
+  </ol>
+  <div class="episode-section-label">Teaching Point</div>
+  <div class="episode-text"><strong>"Wealth whispers while poverty shouts&mdash;and what each reveals about your future."</strong></div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Challenge about their own wealth vs. flash decisions + specific reframe</div>
+  <div class="episode-section-label">CTA</div>
+  <div class="episode-text"><strong>"Look at your biggest monthly payments and ask: Is this building wealth or building image?"</strong></div>
+</div>
+
+<!-- Solo Cast Episode 16 -->
+<div class="episode-card financial-border">
+  <span class="episode-meta-tag financial">Financial Discipline &bull; Macro 6</span>
+  <h3>Episode 16: The NBA Brother's Lifestyle Inflation Mistake (And How to Avoid It)</h3>
+  <div class="episode-section-label">Micros Covered</div>
+  <div class="episode-text">Micros 1, 2, 3, 6</div>
+  <div class="episode-section-label">Cold Open</div>
+  <div class="episode-cold-open">My brother went from $600,000 a month to $50,000 total because he upgraded his lifestyle faster than he built his wealth foundation. Here's how to scale income without destroying wealth.</div>
+  <div class="episode-section-label">Story Arc</div>
+  <ol class="episode-list">
+    <li>The brother's lifestyle inflation timeline</li>
+    <li>How upgrading spending destroys wealth faster than you build it</li>
+    <li>The difference between looking successful and being financially free</li>
+    <li>How wealth whispers while poverty shouts</li>
+    <li>Why most people celebrate income increases by destroying wealth potential</li>
+  </ol>
+  <div class="episode-section-label">Teaching Point</div>
+  <div class="episode-text"><strong>"Lifestyle inflation is wealth destruction disguised as success."</strong></div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Specific challenge about their own lifestyle scaling decisions</div>
+  <div class="episode-section-label">CTA</div>
+  <div class="episode-text"><strong>"Before you upgrade any part of your lifestyle, ask: Am I celebrating with wealth destruction?"</strong></div>
+</div>
+
+<!-- Solo Cast Episode 17 -->
+<div class="episode-card selfreliance-border">
+  <span class="episode-meta-tag selfreliance">Self-Reliance &bull; Macro 7</span>
+  <h3>Episode 17: The Day I Realized No One Was Coming to Save Me (And Why That's Good)</h3>
+  <div class="episode-section-label">Micros Covered</div>
+  <div class="episode-text">Micros 1, 5, 8</div>
+  <div class="episode-section-label">Cold Open</div>
+  <div class="episode-cold-open">My father refused to help me see my child being born. In that moment, I realized no one was coming to save me&mdash;and that became the greatest gift anyone never gave me.</div>
+  <div class="episode-section-label">Story Arc</div>
+  <ol class="episode-list">
+    <li>The father's refusal and the realization moment</li>
+    <li>How that shifted everything from waiting to building</li>
+    <li>Why self-made isn't motivational&mdash;it's mandatory for people like us</li>
+    <li>The mindset shift from disadvantaged to unencumbered by expectations</li>
+    <li>How coming from nothing is actually an advantage in acquisitions</li>
+  </ol>
+  <div class="episode-section-label">Teaching Point</div>
+  <div class="episode-text"><strong>"The moment you stop waiting for rescue is the moment you start building wealth."</strong></div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Challenge about what they're still waiting for vs. what they could build</div>
+  <div class="episode-section-label">CTA</div>
+  <div class="episode-text"><strong>"Identify one area where you're still waiting for help, and start building the solution yourself."</strong></div>
+</div>
+
+<!-- Solo Cast Episode 18 -->
+<div class="episode-card selfreliance-border">
+  <span class="episode-meta-tag selfreliance">Self-Reliance &bull; Macro 7</span>
+  <h3>Episode 18: Why Coming From Nothing Is an Acquisition Advantage</h3>
+  <div class="episode-section-label">Micros Covered</div>
+  <div class="episode-text">Micros 2, 4, 6, 7</div>
+  <div class="episode-section-label">Cold Open</div>
+  <div class="episode-cold-open">No family wealth, no inheritance, no safety net, no examples. Everyone sees disadvantages. I see the exact conditions that create unstoppable acquisition mentality.</div>
+  <div class="episode-section-label">Story Arc</div>
+  <ol class="episode-list">
+    <li>How zero family wealth eliminates entitlement</li>
+    <li>Why having no examples forced me to become my own blueprint</li>
+    <li>The hunger that inheritance kills and scarcity preserves</li>
+    <li>How building from nothing creates acquisition thinking vs. preservation thinking</li>
+    <li>Why self-made operators outperform inherited wealth</li>
+  </ol>
+  <div class="episode-section-label">Teaching Point</div>
+  <div class="episode-text"><strong>"Building from nothing creates the hunger that everything requires nothing can destroy."</strong></div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Reframe their starting point as competitive advantage + specific challenge</div>
+  <div class="episode-section-label">CTA</div>
+  <div class="episode-text"><strong>"Stop seeing your starting point as a disadvantage and start seeing it as the exact training you need."</strong></div>
+</div>
+
+<!-- Solo Cast Episode 19 -->
+<div class="episode-card selfreliance-border">
+  <span class="episode-meta-tag selfreliance">Self-Reliance &bull; Macro 8</span>
+  <h3>Episode 19: Why Asking for Help Damages More Relationships Than It Builds</h3>
+  <div class="episode-section-label">Micros Covered</div>
+  <div class="episode-text">Micros 1, 2, 6</div>
+  <div class="episode-section-label">Cold Open</div>
+  <div class="episode-cold-open">Never ask anyone for anything. Sounds harsh, but asking creates dependency and damages relationships more than it builds them. Here's why independence is your most valuable business asset.</div>
+  <div class="episode-section-label">Story Arc</div>
+  <ol class="episode-list">
+    <li>The father's lesson about never asking for anything</li>
+    <li>How asking shifts power dynamics and creates resentment</li>
+    <li>Why self-sufficiency makes you more valuable in every negotiation</li>
+    <li>The difference between networking and needing</li>
+    <li>How independence becomes magnetic to opportunity</li>
+  </ol>
+  <div class="episode-section-label">Teaching Point</div>
+  <div class="episode-text"><strong>"The people who help you most are the ones you never asked."</strong></div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Challenge about their current asking vs. building approach</div>
+  <div class="episode-section-label">CTA</div>
+  <div class="episode-text"><strong>"Identify one thing you've been wanting to ask for help with, and figure out how to build it yourself."</strong></div>
+</div>
+
+<!-- Solo Cast Episode 20 -->
+<div class="episode-card selfreliance-border">
+  <span class="episode-meta-tag selfreliance">Self-Reliance &bull; Macro 8</span>
+  <h3>Episode 20: How to Get What You Need Without Ever Asking for It</h3>
+  <div class="episode-section-label">Micros Covered</div>
+  <div class="episode-text">Micros 3, 5, 7, 8</div>
+  <div class="episode-section-label">Cold Open</div>
+  <div class="episode-cold-open">I get what I need without asking by giving value first. When you make asking unnecessary, you make yourself indispensable.</div>
+  <div class="episode-section-label">Story Arc</div>
+  <ol class="episode-list">
+    <li>The framework for giving value before needing anything</li>
+    <li>How to position yourself so people want to help without being asked</li>
+    <li>Why self-sufficiency attracts more support than dependency</li>
+    <li>The power dynamics that shift when you never need anything from anyone</li>
+    <li>How to build relationships that give without requiring asks</li>
+  </ol>
+  <div class="episode-section-label">Teaching Point</div>
+  <div class="episode-text"><strong>"Make yourself so valuable that help flows to you without asking."</strong></div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Tactical challenge about flipping their approach from asking to giving</div>
+  <div class="episode-section-label">CTA</div>
+  <div class="episode-text"><strong>"Before you ask anyone for anything this week, ask: How can I give them value that makes asking unnecessary?"</strong></div>
+</div>
+
+<!-- Solo Cast Episode 21 -->
+<div class="episode-card patience-border">
+  <span class="episode-meta-tag patience">Calculated Patience &bull; Macro 9</span>
+  <h3>Episode 21: Why Moving in Silence Creates More Impact Than Loud Announcements</h3>
+  <div class="episode-section-label">Micros Covered</div>
+  <div class="episode-text">Micros 1, 7</div>
+  <div class="episode-section-label">Cold Open</div>
+  <div class="episode-cold-open">I'm the quiet assassin. While everyone else is announcing their moves, I'm studying targets, preparing in silence, and waiting for the precise moment to apply pressure.</div>
+  <div class="episode-section-label">Story Arc</div>
+  <ol class="episode-list">
+    <li>The quiet assassin identity and what it means</li>
+    <li>Why silence gives you information advantages others don't have</li>
+    <li>How being underestimated while over-prepared wins deals</li>
+    <li>The power of strategic restraint vs. emotional urgency</li>
+    <li>Why most deals are won in the preparation phase, not the presentation</li>
+  </ol>
+  <div class="episode-section-label">Teaching Point</div>
+  <div class="episode-text"><strong>"The quieter you move, the louder your results speak."</strong></div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Challenge about their own announcement vs. preparation balance</div>
+  <div class="episode-section-label">CTA</div>
+  <div class="episode-text"><strong>"Pick one goal you've been talking about and spend the next month preparing in silence instead."</strong></div>
+</div>
+
+<!-- Solo Cast Episode 22 -->
+<div class="episode-card patience-border">
+  <span class="episode-meta-tag patience">Calculated Patience &bull; Macro 9</span>
+  <h3>Episode 22: How I Study Targets for Months Before Making My First Move</h3>
+  <div class="episode-section-label">Micros Covered</div>
+  <div class="episode-text">Micros 2, 4, 6, 8</div>
+  <div class="episode-section-label">Cold Open</div>
+  <div class="episode-cold-open">Most people rush into deals. I study targets for months, learning everything about their situation, their pressure points, their timing. By the time I make my move, I already know how it ends.</div>
+  <div class="episode-section-label">Story Arc</div>
+  <ol class="episode-list">
+    <li>The months-long target study process</li>
+    <li>What I look for in potential acquisition targets</li>
+    <li>How patience becomes a weapon in negotiation</li>
+    <li>How to recognize when someone is desperate to sell without them telling you</li>
+    <li>Why timing beats tactics in every deal</li>
+  </ol>
+  <div class="episode-section-label">Teaching Point</div>
+  <div class="episode-text"><strong>"Perfect timing beats perfect tactics every single time."</strong></div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Challenge about their own patience vs. urgency in opportunities</div>
+  <div class="episode-section-label">CTA</div>
+  <div class="episode-text"><strong>"Identify one opportunity you've been rushing toward and commit to studying it properly first."</strong></div>
+</div>
+
+<!-- Solo Cast Episode 23 -->
+<div class="episode-card patience-border">
+  <span class="episode-meta-tag patience">Calculated Patience &bull; Macro 9</span>
+  <h3>Episode 23: The Art of Applying Pressure at Exactly the Right Moment</h3>
+  <div class="episode-section-label">Micros Covered</div>
+  <div class="episode-text">Micros 3, 5</div>
+  <div class="episode-section-label">Cold Open</div>
+  <div class="episode-cold-open">Pressure applied too early kills deals. Pressure applied too late misses opportunities. The art is knowing exactly when someone is ready to say yes.</div>
+  <div class="episode-section-label">Story Arc</div>
+  <ol class="episode-list">
+    <li>How I learned to move on data instead of emotion</li>
+    <li>The signs that reveal when timing is perfect for pressure</li>
+    <li>Why rushing kills more deals than any other factor</li>
+    <li>How strategic restraint creates urgency in others</li>
+    <li>The patience paradox: how urgency destroys urgency-driven opportunities</li>
+  </ol>
+  <div class="episode-section-label">Teaching Point</div>
+  <div class="episode-text"><strong>"Strategic patience creates more urgency than emotional pressure ever could."</strong></div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Tactical advice about reading timing signals + specific challenge</div>
+  <div class="episode-section-label">CTA</div>
+  <div class="episode-text"><strong>"Practice reading timing signals in your current negotiations instead of forcing your timeline on others."</strong></div>
+</div>
+
+<!-- Solo Cast Episode 24 -->
+<div class="episode-card patience-border">
+  <span class="episode-meta-tag patience">Calculated Patience &bull; Macro 10</span>
+  <h3>Episode 24: How I Move on Data Instead of Emotion (And Why It Wins Every Time)</h3>
+  <div class="episode-section-label">Micros Covered</div>
+  <div class="episode-text">Micros 1, 7</div>
+  <div class="episode-section-label">Cold Open</div>
+  <div class="episode-cold-open">Everyone else moves on emotion&mdash;fear, excitement, urgency. I move on data and timing. That's why I win deals they don't even know are available.</div>
+  <div class="episode-section-label">Story Arc</div>
+  <ol class="episode-list">
+    <li>The discipline of data-driven decision making</li>
+    <li>How to separate emotional signals from market signals</li>
+    <li>My framework for knowing when to act fast vs. when to wait</li>
+    <li>Why emotional urgency destroys logical opportunity</li>
+    <li>How market timing creates predictable patterns</li>
+  </ol>
+  <div class="episode-section-label">Teaching Point</div>
+  <div class="episode-text"><strong>"Data-driven timing beats emotion-driven urgency every single time."</strong></div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Challenge about their own decision-making triggers + tactical shift</div>
+  <div class="episode-section-label">CTA</div>
+  <div class="episode-text"><strong>"For the next week, pause before every decision and ask: Am I moving on data or emotion?"</strong></div>
+</div>
+
+<!-- Solo Cast Episode 25 -->
+<div class="episode-card patience-border">
+  <span class="episode-meta-tag patience">Calculated Patience &bull; Macro 10</span>
+  <h3>Episode 25: How Economic Cycles Create Predictable Acquisition Opportunities</h3>
+  <div class="episode-section-label">Micros Covered</div>
+  <div class="episode-text">Micros 2, 3, 4, 8</div>
+  <div class="episode-section-label">Cold Open</div>
+  <div class="episode-cold-open">Most people see economic downturns as threats. I see them as predictable acquisition opportunities. Here's how to read the cycles and position for profit.</div>
+  <div class="episode-section-label">Story Arc</div>
+  <ol class="episode-list">
+    <li>The market timing principles I use for every acquisition decision</li>
+    <li>How economic cycles create desperate sellers at predictable intervals</li>
+    <li>Why the best deals come to those who can wait for the right moment</li>
+    <li>How to prepare during good times for bad-time opportunities</li>
+    <li>The patience that turns other people's problems into your profits</li>
+  </ol>
+  <div class="episode-section-label">Teaching Point</div>
+  <div class="episode-text"><strong>"Economic cycles are predictable if you study patterns instead of reacting to headlines."</strong></div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Specific challenge about positioning for the next cycle + tactical preparation</div>
+  <div class="episode-section-label">CTA</div>
+  <div class="episode-text"><strong>"Study the last three economic cycles and identify the acquisition opportunities you missed by reacting instead of preparing."</strong></div>
+</div>
+
+<!-- Solo Cast Episode 26 -->
+<div class="episode-card neversettling-border">
+  <span class="episode-meta-tag neversettling">Never Settling &bull; Macro 11</span>
+  <h3>Episode 26: How My Wife Shattered My $60K Ceiling and Changed Everything</h3>
+  <div class="episode-section-label">Micros Covered</div>
+  <div class="episode-text">Micros 1, 4</div>
+  <div class="episode-section-label">Cold Open</div>
+  <div class="episode-cold-open">I was proud of my $60,000 annual goal until Sesealy looked at me and said, 'That's too small.' She didn't just expand my income&mdash;she expanded my imagination.</div>
+  <div class="episode-section-label">Story Arc</div>
+  <ol class="episode-list">
+    <li>The pride in my $60K goal and why I thought it was ambitious</li>
+    <li>Sesealy's challenge that shattered my limiting beliefs</li>
+    <li>How she showed me I was negotiating against myself</li>
+    <li>The difference between realistic goals and limited imagination</li>
+    <li>Why most people cap their own growth with small thinking</li>
+  </ol>
+  <div class="episode-section-label">Teaching Point</div>
+  <div class="episode-text"><strong>"Your biggest limitation isn't your circumstances&mdash;it's your imagination."</strong></div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Challenge about their own self-imposed ceilings + specific expansion exercise</div>
+  <div class="episode-section-label">CTA</div>
+  <div class="episode-text"><strong>"Identify one goal you think is 'realistic' and ask: What if I'm thinking too small?"</strong></div>
+</div>
+
+<!-- Solo Cast Episode 27 -->
+<div class="episode-card neversettling-border">
+  <span class="episode-meta-tag neversettling">Never Settling &bull; Macro 11</span>
+  <h3>Episode 27: Why Most People Negotiate Against Themselves Before Anyone Else Does</h3>
+  <div class="episode-section-label">Micros Covered</div>
+  <div class="episode-text">Micros 2, 5, 6</div>
+  <div class="episode-section-label">Cold Open</div>
+  <div class="episode-cold-open">I used to negotiate myself down before I ever sat across from another person. Here's how I learned to audit my own limiting beliefs and stop being my own worst negotiator.</div>
+  <div class="episode-section-label">Story Arc</div>
+  <ol class="episode-list">
+    <li>How I constantly audit my own limiting beliefs</li>
+    <li>The day I realized my ambitions were too small for my capabilities</li>
+    <li>How surrounding yourself with bigger thinkers expands your reality</li>
+    <li>Why most people's ceilings become their floors</li>
+    <li>The difference between survival thinking and abundance acquisition</li>
+  </ol>
+  <div class="episode-section-label">Teaching Point</div>
+  <div class="episode-text"><strong>"Stop negotiating against yourself before the real negotiation even begins."</strong></div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Tactical challenge about their own self-negotiation + specific audit process</div>
+  <div class="episode-section-label">CTA</div>
+  <div class="episode-text"><strong>"Write down your biggest goal and ask: What beliefs am I holding that make this feel unrealistic?"</strong></div>
+</div>
+
+<!-- Solo Cast Episode 28 -->
+<div class="episode-card neversettling-border">
+  <span class="episode-meta-tag neversettling">Never Settling &bull; Macro 12</span>
+  <h3>Episode 28: From $60K Annual Goals to $3M Monthly Targets: The Evolution</h3>
+  <div class="episode-section-label">Micros Covered</div>
+  <div class="episode-text">Micros 1, 7</div>
+  <div class="episode-section-label">Cold Open</div>
+  <div class="episode-cold-open">$60,000 a year felt impossible once. Now I target $3 million a month. Here's the mindset evolution that removed every ceiling I thought was permanent.</div>
+  <div class="episode-section-label">Story Arc</div>
+  <ol class="episode-list">
+    <li>The original $60K goal and why it felt ambitious</li>
+    <li>How acquisition thinking removes traditional income limitations</li>
+    <li>The compound effect of never being satisfied with current success</li>
+    <li>Why there is no upper limit to what you can acquire and control</li>
+    <li>How to think in exponential jumps instead of linear improvements</li>
+  </ol>
+  <div class="episode-section-label">Teaching Point</div>
+  <div class="episode-text"><strong>"Your current ceiling is just your future floor if you keep evolving your thinking."</strong></div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Challenge about their own ceiling-to-floor evolution + specific vision expansion</div>
+  <div class="episode-section-label">CTA</div>
+  <div class="episode-text"><strong>"Take your biggest current goal and ask: What if this becomes my starting point instead of my finish line?"</strong></div>
+</div>
+
+<!-- Solo Cast Episode 29 -->
+<div class="episode-card neversettling-border">
+  <span class="episode-meta-tag neversettling">Never Settling &bull; Macro 12</span>
+  <h3>Episode 29: Why Settling Is the Enemy of Everything You Haven't Built Yet</h3>
+  <div class="episode-section-label">Micros Covered</div>
+  <div class="episode-text">Micros 2, 3, 4, 8</div>
+  <div class="episode-section-label">Cold Open</div>
+  <div class="episode-cold-open">Settling is the silent killer of potential. Every time you accept 'good enough,' you murder the version of yourself who could have built something extraordinary.</div>
+  <div class="episode-section-label">Story Arc</div>
+  <ol class="episode-list">
+    <li>How settling shows up disguised as contentment</li>
+    <li>The scaling principles that work at every level of wealth building</li>
+    <li>Why most entrepreneurs cap their own growth by getting comfortable</li>
+    <li>How to recognize when you're settling vs. when you're strategically patient</li>
+    <li>Why your current success might be your biggest threat to future growth</li>
+  </ol>
+  <div class="episode-section-label">Teaching Point</div>
+  <div class="episode-text"><strong>"Settling for current success is just another way of quitting on future potential."</strong></div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Direct challenge about where they might be settling + call to action</div>
+  <div class="episode-section-label">CTA</div>
+  <div class="episode-text"><strong>"Identify one area where you've gotten comfortable and ask: What am I not building because I've settled here?"</strong></div>
+</div>
+
+</div><!-- end section-solocast -->
+
+<!-- ============================================================ -->
+<!-- PODCAST SECTION -->
+<!-- ============================================================ -->
+<div class="primary-section" id="section-podcast">
+
+<div style="padding: 24px 0 16px; border-bottom: 2px solid #1a1a1a; margin-bottom: 24px;">
+  <span style="font-size: 9pt; color: #999;">12 Episodes</span>
+  <h2 style="font-size: 20pt; font-weight: 700; letter-spacing: -0.5px;">Podcast Episodes</h2>
+</div>
+
+<!-- Podcast Episode 1 -->
+<div class="episode-card knowledge-border">
+  <span class="episode-meta-tag knowledge">Knowledge &amp; Self-Education &bull; Macro 1</span>
+  <h3>Episode 1: The $10/Hour MBA That Beat Harvard</h3>
+  <div class="episode-section-label">Guest Profile</div>
+  <div class="episode-text">Former warehouse worker turned successful entrepreneur</div>
+  <div class="episode-section-label">Host's Frame</div>
+  <div class="episode-cold-open">While my friends were racking up $100K in student debt, I was getting paid $10/hour for the best business education money can't buy. Seven years, seven jobs, zero college debt. Today you'll hear how a warehouse floor taught me more about business than any MBA program ever could.</div>
+  <div class="episode-section-label">Conversation Beats</div>
+  <ol class="episode-list">
+    <li><strong>(Guest)</strong> Their own story of learning through "low-status" jobs</li>
+    <li><strong>(Host)</strong> The warehouse revelation: why I chose learning over earning during the recession</li>
+    <li><strong>(Both)</strong> Breaking down the skills each job actually teaches vs. what people think they teach</li>
+    <li><strong>(Guest)</strong> How they extracted maximum learning from minimum-wage positions</li>
+    <li><strong>(Host)</strong> The Frito-Lay route that became my operations masterclass</li>
+    <li><strong>(Both)</strong> Why your current "dead-end" job might be your most valuable classroom</li>
+  </ol>
+  <div class="episode-section-label">Pivot Moment</div>
+  <div class="episode-pivot knowledge-border">"Everyone told me I was wasting my potential in that warehouse. I told them they were wasting $100K on a piece of paper that can't build a business."</div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Warm appreciation for the guest's journey, then: "If you're stuck in a job you think is beneath you, maybe it's preparing you for something above you. The classroom is everywhere if you know how to see it."</div>
+</div>
+
+<!-- Podcast Episode 2 -->
+<div class="episode-card knowledge-border">
+  <span class="episode-meta-tag knowledge">Knowledge &amp; Self-Education &bull; Macro 2</span>
+  <h3>Episode 2: How I Absorb Superpowers (The Rogue Method)</h3>
+  <div class="episode-section-label">Guest Profile</div>
+  <div class="episode-text">Mentor figure or coach who has mastered the art of learning from others</div>
+  <div class="episode-section-label">Host's Frame</div>
+  <div class="episode-cold-open">I can absorb the skills, talent, and knowledge of others&mdash;like Rogue from X-Men. Every successful person I meet becomes a free consultant without knowing it. My guest today has mastered this same superpower.</div>
+  <div class="episode-section-label">Conversation Beats</div>
+  <ol class="episode-list">
+    <li><strong>(Host)</strong> How Charlie Munger rewired my entire acquisition strategy without ever meeting me</li>
+    <li><strong>(Guest)</strong> Their framework for extracting maximum value from every interaction</li>
+    <li><strong>(Both)</strong> Why most people learn from the wrong teachers (and who to study instead)</li>
+    <li><strong>(Guest)</strong> The art of studying how wealthy people fail, not just how they succeed</li>
+    <li><strong>(Host)</strong> How Sesealy expanded my $60K ceiling to $3M monthly targets</li>
+    <li><strong>(Both)</strong> The difference between copying tactics and absorbing principles</li>
+  </ol>
+  <div class="episode-section-label">Pivot Moment</div>
+  <div class="episode-pivot knowledge-border">"Most people want mentors to hold their hand. I want mentors to show me their playbook, then I'll figure out my own game."</div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Genuine gratitude for the guest's insights, then: "Every conversation is a masterclass if you listen like your future depends on it. Because it does."</div>
+</div>
+
+<!-- Podcast Episode 3 -->
+<div class="episode-card knowledge-border">
+  <span class="episode-meta-tag knowledge">Knowledge &amp; Self-Education &bull; Macro 3</span>
+  <h3>Episode 3: Why I'll Never Work for Money Again</h3>
+  <div class="episode-section-label">Guest Profile</div>
+  <div class="episode-text">Serial entrepreneur who made strategic career moves for learning rather than immediate pay</div>
+  <div class="episode-section-label">Host's Frame</div>
+  <div class="episode-cold-open">My last job at Frito-Lay was the last time I worked purely for money. From that moment on, every role became a classroom, every boss became a teacher, every challenge became curriculum. Here's how to turn any job into acquisition training.</div>
+  <div class="episode-section-label">Conversation Beats</div>
+  <ol class="episode-list">
+    <li><strong>(Guest)</strong> Their story of choosing learning opportunities over higher-paying dead ends</li>
+    <li><strong>(Host)</strong> The mindset shift from "what can I earn" to "what can I learn"</li>
+    <li><strong>(Both)</strong> How to negotiate learning opportunities disguised as job responsibilities</li>
+    <li><strong>(Guest)</strong> Staying in positions longer than the paycheck justified&mdash;and why it paid off</li>
+    <li><strong>(Host)</strong> The compound interest of skills vs. the inflation trap of salary thinking</li>
+    <li><strong>(Both)</strong> How to extract maximum knowledge while getting paid to practice</li>
+  </ol>
+  <div class="episode-section-label">Pivot Moment</div>
+  <div class="episode-pivot knowledge-border">"While everyone else was climbing the salary ladder, I was building the knowledge foundation that would make salaries irrelevant."</div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Deep appreciation for the guest's perspective, then: "Your current job isn't your destination. It's your preparation. Learn like your independence depends on it."</div>
+</div>
+
+<!-- Podcast Episode 4 -->
+<div class="episode-card financial-border">
+  <span class="episode-meta-tag financial">Financial Discipline &bull; Macro 4</span>
+  <h3>Episode 4: The NBA Brother Who Lost $600K Per Month</h3>
+  <div class="episode-section-label">Guest Profile</div>
+  <div class="episode-text">Former professional athlete or high-earner who experienced major financial loss</div>
+  <div class="episode-section-label">Host's Frame</div>
+  <div class="episode-cold-open">My brother made $600K per month playing in the NBA. When his career ended, he had $50K left. That taught me the most expensive lesson about money I never had to pay for: there's a massive difference between making money and building wealth.</div>
+  <div class="episode-section-label">Conversation Beats</div>
+  <ol class="episode-list">
+    <li><strong>(Host)</strong> The brother's rise and fall: $600K monthly to $50K total</li>
+    <li><strong>(Guest)</strong> Their own story of high income without wealth building</li>
+    <li><strong>(Both)</strong> Why recurring revenue is the only wealth that actually matters</li>
+    <li><strong>(Guest)</strong> The psychology behind lifestyle inflation and wealth destruction</li>
+    <li><strong>(Host)</strong> How I structure deals for payment in perpetuity, not one-time payouts</li>
+    <li><strong>(Both)</strong> The acquisition models that keep paying after you stop working</li>
+  </ol>
+  <div class="episode-section-label">Pivot Moment</div>
+  <div class="episode-pivot financial-border">"Most entrepreneurs think they're building businesses. They're actually creating expensive jobs for themselves. There's a difference."</div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Respectful acknowledgment of the guest's lessons learned, then: "Income can disappear overnight. Wealth systems compound while you sleep. Build the system, not just the paycheck."</div>
+</div>
+
+<!-- Podcast Episode 5 -->
+<div class="episode-card financial-border">
+  <span class="episode-meta-tag financial">Financial Discipline &bull; Macro 5</span>
+  <h3>Episode 5: Why Growing Up Broke Made Me Rich</h3>
+  <div class="episode-section-label">Guest Profile</div>
+  <div class="episode-text">Successful entrepreneur from poverty/scarcity background</div>
+  <div class="episode-section-label">Host's Frame</div>
+  <div class="episode-cold-open">While other kids had trust funds, I had lights getting cut off. While they learned abundance, I learned resourcefulness. Turns out poverty taught me wealth principles that privilege never could.</div>
+  <div class="episode-section-label">Conversation Beats</div>
+  <ol class="episode-list">
+    <li><strong>(Guest)</strong> Their scarcity origin story and how it shaped their business approach</li>
+    <li><strong>(Host)</strong> Saving $100 at 16 without working: my first lesson in wealth building</li>
+    <li><strong>(Both)</strong> How washing clothes in sinks builds stronger discipline than having maids</li>
+    <li><strong>(Guest)</strong> Why financial trauma becomes competitive advantage in negotiations</li>
+    <li><strong>(Host)</strong> The scarcity mindset that creates abundance (and why abundance thinking fails)</li>
+    <li><strong>(Both)</strong> Why you never want to forget what desperation feels like</li>
+  </ol>
+  <div class="episode-section-label">Pivot Moment</div>
+  <div class="episode-pivot financial-border">"Everyone talks about abundance mindset. I built wealth with scarcity discipline. Sometimes limitation creates more than luxury ever could."</div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Honor the guest's journey from struggle to success, then: "Your hardest chapters might be writing your strongest advantages. The question is: will you use them?"</div>
+</div>
+
+<!-- Podcast Episode 6 -->
+<div class="episode-card financial-border">
+  <span class="episode-meta-tag financial">Financial Discipline &bull; Macro 6</span>
+  <h3>Episode 6: Why Rich People Drive Used Cars</h3>
+  <div class="episode-section-label">Guest Profile</div>
+  <div class="episode-text">Wealthy investor/entrepreneur known for frugal lifestyle despite high net worth</div>
+  <div class="episode-section-label">Host's Frame</div>
+  <div class="episode-cold-open">I know people making millions who drive 10-year-old cars, and people making $50K driving brand new BMWs. One group is building wealth. The other is performing wealth. Here's how to tell the difference.</div>
+  <div class="episode-section-label">Conversation Beats</div>
+  <ol class="episode-list">
+    <li><strong>(Guest)</strong> Their philosophy on stealth wealth and why they choose modest displays</li>
+    <li><strong>(Host)</strong> The NBA brother's mistake: lifestyle inflation without wealth foundation</li>
+    <li><strong>(Both)</strong> Why your car payment reveals more about wealth than your bank account</li>
+    <li><strong>(Guest)</strong> How they stayed disciplined while scaling income</li>
+    <li><strong>(Host)</strong> Why I drive used cars while buying businesses (and why it matters)</li>
+    <li><strong>(Both)</strong> The invisible wealth habits that compound while flashy spending subtracts</li>
+  </ol>
+  <div class="episode-section-label">Pivot Moment</div>
+  <div class="episode-pivot financial-border">"Poor people buy things to look rich. Rich people buy assets to stay rich. The car in your driveway tells everyone which category you're in."</div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Appreciation for the guest's wisdom on true wealth, then: "Wealth whispers while poverty shouts. Make sure you're listening to the right voice."</div>
+</div>
+
+<!-- Podcast Episode 7 -->
+<div class="episode-card selfreliance-border">
+  <span class="episode-meta-tag selfreliance">Self-Reliance &bull; Macro 7</span>
+  <h3>Episode 7: The Day My Father's "No" Changed Everything</h3>
+  <div class="episode-section-label">Guest Profile</div>
+  <div class="episode-text">Self-made entrepreneur with similar origin story</div>
+  <div class="episode-section-label">Host's Frame</div>
+  <div class="episode-cold-open">The day my father refused to help me see my child being born was the day I realized no one was coming to save me. Best gift he ever gave me. Here's how building from absolute zero becomes your greatest advantage.</div>
+  <div class="episode-section-label">Conversation Beats</div>
+  <ol class="episode-list">
+    <li><strong>(Host)</strong> The father's refusal: how abandonment became empowerment</li>
+    <li><strong>(Guest)</strong> Their story of building without family wealth, inheritance, or safety nets</li>
+    <li><strong>(Both)</strong> Why "self-made" isn't motivational&mdash;it's mandatory for people like us</li>
+    <li><strong>(Guest)</strong> The mindset shift from "disadvantaged" to "unencumbered by expectations"</li>
+    <li><strong>(Host)</strong> How growing up without examples forced me to become my own blueprint</li>
+    <li><strong>(Both)</strong> Why coming from nothing is actually an advantage in acquisitions</li>
+  </ol>
+  <div class="episode-section-label">Pivot Moment</div>
+  <div class="episode-pivot selfreliance-border">"Everyone pities the person with no family money. I envy them. They're the only ones who can build something truly their own."</div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Deep respect for the guest's independent journey, then: "Sometimes the people who give you nothing give you everything. Including the hunger to never need anything from anyone."</div>
+</div>
+
+<!-- Podcast Episode 8 -->
+<div class="episode-card selfreliance-border">
+  <span class="episode-meta-tag selfreliance">Self-Reliance &bull; Macro 8</span>
+  <h3>Episode 8: The Power of Never Asking</h3>
+  <div class="episode-section-label">Guest Profile</div>
+  <div class="episode-text">Successful business leader known for self-sufficiency</div>
+  <div class="episode-section-label">Host's Frame</div>
+  <div class="episode-cold-open">I learned early that asking for help damages relationships more than it builds them. Twenty years later, I've never asked anyone for anything. Here's why independence is your most valuable business asset.</div>
+  <div class="episode-section-label">Conversation Beats</div>
+  <ol class="episode-list">
+    <li><strong>(Guest)</strong> Their philosophy on self-sufficiency and how it's served them in business</li>
+    <li><strong>(Host)</strong> Why asking creates dependency and changes power dynamics permanently</li>
+    <li><strong>(Both)</strong> The difference between networking and needing (and why one repels opportunities)</li>
+    <li><strong>(Guest)</strong> How they get what they need without ever asking directly</li>
+    <li><strong>(Host)</strong> My framework for giving value first so asking becomes unnecessary</li>
+    <li><strong>(Both)</strong> Why the people who help you most are the ones you never asked</li>
+  </ol>
+  <div class="episode-section-label">Pivot Moment</div>
+  <div class="episode-pivot selfreliance-border">"Everyone teaches you to ask for help. I'm teaching you to become so valuable that help comes without asking."</div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Gratitude for the guest's insights on independence, then: "When you never need anything from anyone, everyone wants to give you everything. That's not irony. That's strategy."</div>
+</div>
+
+<!-- Podcast Episode 9 -->
+<div class="episode-card patience-border">
+  <span class="episode-meta-tag patience">Calculated Patience &bull; Macro 9</span>
+  <h3>Episode 9: The Quiet Assassin Approach to Deals</h3>
+  <div class="episode-section-label">Guest Profile</div>
+  <div class="episode-text">Experienced acquisitions expert or negotiator known for strategic patience</div>
+  <div class="episode-section-label">Host's Frame</div>
+  <div class="episode-cold-open">While everyone else is making noise about their deals, I'm moving in silence. I study targets for months before making my first move. I wait for the precise moment to apply pressure. They call me the quiet assassin for a reason.</div>
+  <div class="episode-section-label">Conversation Beats</div>
+  <ol class="episode-list">
+    <li><strong>(Guest)</strong> Their approach to strategic patience in high-stakes negotiations</li>
+    <li><strong>(Host)</strong> Why moving in silence creates more impact than loud announcements</li>
+    <li><strong>(Both)</strong> The power of being underestimated while over-prepared</li>
+    <li><strong>(Guest)</strong> How they use restraint as a weapon in deal-making</li>
+    <li><strong>(Host)</strong> The art of applying pressure at exactly the right moment</li>
+    <li><strong>(Both)</strong> Why most deals are won in preparation, not presentation</li>
+  </ol>
+  <div class="episode-section-label">Pivot Moment</div>
+  <div class="episode-pivot patience-border">"Everyone wants to be the loudest person in the room. I want to be the most informed. Information beats intimidation every time."</div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Respect for the guest's measured approach to business, then: "The best moves are the ones nobody sees coming. Until it's too late to counter them."</div>
+</div>
+
+<!-- Podcast Episode 10 -->
+<div class="episode-card patience-border">
+  <span class="episode-meta-tag patience">Calculated Patience &bull; Macro 10</span>
+  <h3>Episode 10: How I Know When to Strike</h3>
+  <div class="episode-section-label">Guest Profile</div>
+  <div class="episode-text">Seasoned investor or dealmaker with track record of perfect timing</div>
+  <div class="episode-section-label">Host's Frame</div>
+  <div class="episode-cold-open">I don't move on emotion. I move on data and timing. While others chase deals, I wait for deals to come to me at exactly the right moment. Here's how to recognize when someone's desperate to sell without them telling you.</div>
+  <div class="episode-section-label">Conversation Beats</div>
+  <ol class="episode-list">
+    <li><strong>(Guest)</strong> Their framework for timing market entries and exits perfectly</li>
+    <li><strong>(Host)</strong> How I learned to move on data instead of emotional urgency</li>
+    <li><strong>(Both)</strong> Why the best deals come to those who can wait for the right moment</li>
+    <li><strong>(Guest)</strong> Reading between the lines: spotting desperation in negotiations</li>
+    <li><strong>(Host)</strong> Why rushing kills more deals than any other single factor</li>
+    <li><strong>(Both)</strong> How economic cycles create predictable acquisition opportunities</li>
+  </ol>
+  <div class="episode-section-label">Pivot Moment</div>
+  <div class="episode-pivot patience-border">"Everyone talks about timing the market. I time human psychology. Markets fluctuate. Human nature is predictable."</div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Appreciation for the guest's timing wisdom, then: "Patience isn't passive. It's the most active thing you can do while everyone else is reacting."</div>
+</div>
+
+<!-- Podcast Episode 11 -->
+<div class="episode-card neversettling-border">
+  <span class="episode-meta-tag neversettling">Never Settling &bull; Macro 11</span>
+  <h3>Episode 11: The Day My Wife Called My Dreams Too Small</h3>
+  <div class="episode-section-label">Guest Profile</div>
+  <div class="episode-text">Spouse or business partner &mdash; ideally Sesealy herself</div>
+  <div class="episode-section-label">Host's Frame</div>
+  <div class="episode-cold-open">I was proud of my $60K annual goal until my wife Sesealy said those words were too small. She saw something in me I couldn't see in myself. Sometimes the people closest to you have the clearest view of your potential.</div>
+  <div class="episode-section-label">Conversation Beats</div>
+  <ol class="episode-list">
+    <li><strong>(Guest)</strong> How they recognized their partner's limited thinking and decided to challenge it</li>
+    <li><strong>(Host)</strong> The $60K conversation that changed my entire trajectory</li>
+    <li><strong>(Both)</strong> Why we constantly audit our limiting beliefs about what's possible</li>
+    <li><strong>(Guest)</strong> How they pushed their partner beyond comfortable goals</li>
+    <li><strong>(Host)</strong> The difference between realistic goals and limited imagination</li>
+    <li><strong>(Both)</strong> How surrounding yourself with bigger thinkers expands your reality</li>
+  </ol>
+  <div class="episode-section-label">Pivot Moment</div>
+  <div class="episode-pivot neversettling-border">"Most people have realistic goals. I had limited imagination. There's a difference between being practical and being small."</div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Deep gratitude for the guest's role in expansion, then: "Sometimes love means refusing to let someone settle for less than they're capable of becoming."</div>
+</div>
+
+<!-- Podcast Episode 12 -->
+<div class="episode-card neversettling-border">
+  <span class="episode-meta-tag neversettling">Never Settling &bull; Macro 12</span>
+  <h3>Episode 12: Why $3 Million Per Month Is Just the Start</h3>
+  <div class="episode-section-label">Guest Profile</div>
+  <div class="episode-text">Ultra-high-net-worth entrepreneur who thinks in exponential terms</div>
+  <div class="episode-section-label">Host's Frame</div>
+  <div class="episode-cold-open">From $60K annual goals to $3M monthly targets&mdash;and that's just the beginning. Most entrepreneurs cap their own growth with small thinking. Here's how acquisition thinking removes every traditional income limitation.</div>
+  <div class="episode-section-label">Conversation Beats</div>
+  <ol class="episode-list">
+    <li><strong>(Guest)</strong> Their journey from normal goals to exponential thinking</li>
+    <li><strong>(Host)</strong> The mindset evolution from survival to unlimited acquisition</li>
+    <li><strong>(Both)</strong> How to think in exponential jumps instead of linear improvements</li>
+    <li><strong>(Guest)</strong> The scaling principles that work at every level of wealth building</li>
+    <li><strong>(Host)</strong> Why there is no upper limit to what you can acquire and control</li>
+    <li><strong>(Both)</strong> The compound effect of never being satisfied with current success</li>
+  </ol>
+  <div class="episode-section-label">Pivot Moment</div>
+  <div class="episode-pivot neversettling-border">"Everyone asks what's enough. I ask what's possible. Those are completely different questions with completely different answers."</div>
+  <div class="episode-section-label">Closer</div>
+  <div class="episode-text">Honor the guest's unlimited approach to building, then: "Your current success is just your new starting point. The only ceiling is the one you accept."</div>
+</div>
+
+</div><!-- end section-podcast -->
+
+<script>
+  let currentMacro = 1;
+  let currentTab = 'shootlist';
+
+  function switchTab(tab) {
+    currentTab = tab;
+
+    // Update tab buttons
+    document.querySelectorAll('.primary-tab').forEach(t => t.classList.remove('tab-active'));
+    event.target.classList.add('tab-active');
+
+    // Hide all primary sections
+    document.querySelectorAll('.primary-section').forEach(s => s.classList.remove('visible'));
+
+    // Show target section
+    const target = document.getElementById('section-' + tab);
+    if (target) target.classList.add('visible');
+
+    // Show/hide nav bar based on tab
+    const navBar = document.getElementById('navBar');
+    if (tab === 'shootlist') {
+      navBar.classList.add('visible');
+    } else {
+      navBar.classList.remove('visible');
+    }
+
+    // Scroll to tabs
+    const tabs = document.getElementById('primaryTabs');
+    if (tabs) {
+      tabs.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function switchToShootList() {
+    currentTab = 'shootlist';
+
+    // Update tab buttons
+    document.querySelectorAll('.primary-tab').forEach(t => t.classList.remove('tab-active'));
+    document.querySelector('.primary-tab').classList.add('tab-active');
+
+    // Hide all primary sections
+    document.querySelectorAll('.primary-section').forEach(s => s.classList.remove('visible'));
+
+    // Show shoot list section
+    const target = document.getElementById('section-shootlist');
+    if (target) target.classList.add('visible');
+
+    // Show nav bar
+    const navBar = document.getElementById('navBar');
+    navBar.classList.add('visible');
+  }
+
+  function goTo(num) {
+    if (num < 1 || num > 12) return;
+    currentMacro = num;
+
+    // Make sure we're on shoot list tab
+    if (currentTab !== 'shootlist') {
+      switchToShootList();
+    }
+
+    // Hide all macro sections
+    document.querySelectorAll('.macro-section').forEach(s => s.classList.remove('visible'));
+
+    // Show target
+    const target = document.getElementById('macro-' + num);
+    if (target) target.classList.add('visible');
+
+    // Update nav buttons
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('nav-active'));
+    const activeBtn = document.querySelector(`.nav-btn[data-macro="${num}"]`);
+    if (activeBtn) {
+      activeBtn.classList.add('nav-active');
+      // Scroll the active button into view in the nav row
+      activeBtn.scrollIntoView({ inline: 'center', block: 'nearest' });
+    }
+
+    // Scroll to the nav bar so content is visible
+    const navBar = document.getElementById('navBar');
+    if (navBar) {
+      navBar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }
+</script>
+
+</body>
+</html>
